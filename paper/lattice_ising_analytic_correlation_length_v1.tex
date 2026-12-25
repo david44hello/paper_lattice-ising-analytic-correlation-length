@@ -1,0 +1,655 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Any Nonzero Magnetic Field Makes the Lattice Ising Inverse Correlation Length Jointly Real Analytic Across All Temperatures},
+  pdfauthor={Dave Goel}
+}
+
+\setlist[enumerate,1]{label=(\roman*)}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+
+\title[Analyticity of the Lattice Ising Inverse Correlation Length]{Any Nonzero Magnetic Field Makes the Lattice Ising Inverse Correlation Length Jointly Real Analytic Across All Temperatures}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82B20; Secondary 82B26, 60K35, 32D15}
+\keywords{Ising model, inverse correlation length, real analyticity, Ornstein--Zernike theory, Lee--Yang theorem, random-current representation}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25631545}{December 25, 2026, 13:55 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/TWLTR.KLZBN}{mathpreprints.org/TWLTR.KLZBN}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We consider the nearest-neighbor ferromagnetic Ising model on $\mathbb{Z}^d$ ($d\ge2$) at inverse temperature $\beta>0$ and external magnetic field $h\ne0$, and study its directional inverse correlation length $\tau_{\beta,h}(s)=-\lim_{n\to\infty}\frac1n\log\langle\sigma_0;\sigma_{\lfloor ns\rfloor}\rangle_{\beta,h}$ for $s\in S^{d-1}$. We prove that $(\beta,h,s)\mapsto\tau_{\beta,h}(s)$ is jointly real analytic on $\{(\beta,h)\in(0,\infty)\times\mathbb{R}:h\ne0\}\times S^{d-1}$, at all temperatures below, at, and above the critical point. As a consequence, for every $\beta>0$ and every direction $s\in S^{d-1}$, the function $h\mapsto\tau_{\beta,h}(s)$ is strictly increasing on $(0,\infty)$. This answers the nonzero-field part of the first open problem in the survey of Ott and Velenik. The proof is short and avoids complexifying the transfer or Ruelle operator: it combines a complex-coupling Lee--Yang zero-free region with the two-constants theorem to control the pair function for complex $(\beta,h)$, a fixed-cone cluster-weight comparison building on Ott's Ornstein--Zernike renewal theorem and Ott--Velenik memory percolation to continue the reciprocal Fourier--Laplace transform $1/\hat G_{\beta,h}(\xi)$ uniformly in real $(\beta,h)$, and an elementary cross lemma in several complex variables to pass from real to complex parameters.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/TWLTR.KLZBN}{mathpreprints.org/TWLTR.KLZBN} and \href{https://github.com/david44hello/paper_lattice-ising-analytic-correlation-length/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-25, 13:55 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25631545}{doi:10.5281/zenodo.25631545} (latest \href{https://doi.org/10.5281/zenodo.25631544}{25631544}) \textperiodcentered{} \href{https://github.com/david44hello/paper_lattice-ising-analytic-correlation-length/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+\begin{itemize}[leftmargin=*]
+\item For the nearest-neighbor ferromagnetic Ising model on $\Z^d$ ($d\ge2$), we prove that the directional inverse correlation length $\tau_{\beta,h}(s)$ is jointly real analytic in $(\beta,h,s)$ throughout the entire nonzero-field region $\beta>0$, $h\ne0$, $s\in S^{d-1}$, across all temperatures.
+\item As an immediate consequence of real analyticity and the Griffiths--Hurst--Sherman inequality, $h\mapsto\tau_{\beta,h}(s)$ is strictly increasing on $(0,\infty)$ for every $\beta>0$ and every direction $s\in S^{d-1}$.
+\item Together with the recent zero-field high-temperature theorem of d'Alimonte and Gassmann, this settles joint real analyticity of $\tau_{\beta,h}(s)$ on the subcritical zero-field slice and on the entire open nonzero-field region; joint analyticity across the subcritical zero-field axis $h=0$ ($\beta<\beta_c$) and a nonperturbative result along the low-temperature coexistence line $h=0$ ($\beta>\beta_c$, $d\ge3$) remain open.
+\end{itemize}
+
+\subsection{Model and main result}
+Consider the nearest-neighbor ferromagnetic Ising model on $\Z^d$ ($d\ge2$) with formal Hamiltonian $-\beta\sum_{\langle x,y\rangle}\sigma_x\sigma_y-h\sum_x\sigma_x$, where $\sigma_x\in\{-1,1\}$, $\beta>0$, and $h\in\R$. Set
+\[
+ \mathcal U:=\{u=(\beta,h)\in(0,\infty)\times\R:\ h\ne0\}.
+\]
+For every $u=(\beta,h)\in\mathcal U$, the infinite-volume Gibbs measure $\langle\cdot\rangle_u$ is unique \cite{LebowitzMartinLof}. Let $G_u(x):=\langle\sigma_0;\sigma_x\rangle_u=\langle\sigma_0\sigma_x\rangle_u-\langle\sigma_0\rangle_u^2$ be the truncated two-point function. By correlation inequalities and subadditivity (\cite[Theorem~1.2 and Lemmas~3.1--3.2]{OttField}), for every $u\in\mathcal U$ the directional inverse correlation length (or mass)
+\begin{equation}\label{intro:tau}
+ \tau_u(x):=\lim_{n\to\infty}-\frac1n\log G_u(\lfloor nx\rfloor)\qquad(x\in\R^d)
+\end{equation}
+exists and defines a norm on $\R^d$ satisfying $G_u(x)\le e^{-\tau_u(x)}$ and $G_u(x)\le\cosh(h)^{-|x|_1}$ for all $x\in\Z^d$. Here $|x|$ denotes the Euclidean norm and $|x|_1=\sum_{i=1}^d|x_i|$ the $\ell^1$ norm; the floor $\lfloor nx\rfloor\in\Z^d$ is taken coordinatewise. (The nearest-lattice-point convention used in some of our references gives the same limit, since changing the endpoint by a bounded lattice vector changes $\log G_u$ by a bounded amount, by supermultiplicativity \cite[Lemma~3.1]{OttField}, and similarly by Griffiths' inequality at zero field.) We also write $\tau_{\beta,h}(s)$ for $\tau_u(s)$ when $u=(\beta,h)$ and $s\in S^{d-1}=\{s\in\R^d:|s|=1\}$.
+
+\begin{theorem}[Joint real analyticity in a magnetic field]\label{thm:main}
+Let $d\ge2$. The function
+\[
+ (\beta,h,s)\longmapsto\tau_{\beta,h}(s)
+\]
+is jointly real analytic on $\mathcal U\times S^{d-1}=\{(\beta,h)\in(0,\infty)\times\R:h\ne0\}\times S^{d-1}$.
+\end{theorem}
+
+The main theorem is proved in Section~\ref{sec:cross}, using the complex-parameter bounds of Section~\ref{sec:lee} and the uniform real-parameter renewal analysis of Section~\ref{sec:oz}. Combining Theorem~\ref{thm:main} with the Griffiths--Hurst--Sherman inequality yields strict monotonicity in the field (proved as Corollary~\ref{cr:mono} in Section~\ref{sec:cross}, together with the zero-field counterpart in $\beta\in(0,\beta_c)$ from \cite{dAlimonteGassmann}): for every $\beta>0$ and every $s\in S^{d-1}$, the map $h\mapsto\tau_{\beta,h}(s)$ is strictly increasing on $(0,\infty)$ and strictly decreasing on $(-\infty,0)$.
+
+\subsection{Background and context}
+The question of whether $\tau_{\beta,h}$ is real analytic in $\beta$ and/or $h$ whenever $(\beta,h)\ne(\beta_c(d),0)$ was highlighted as the first open problem in the survey of Ott and Velenik \cite[Section~6]{OVSurvey}. For fixed parameters, real analyticity of the \emph{direction} map $s\mapsto\tau_{\beta,h}(s)$ on $S^{d-1}$ (along with local analyticity and strictly positive Gaussian curvature of the polar body $W_{\beta,h}$) was first established nonperturbatively in the subcritical zero-field Ising model by Campanino, Ioffe and Velenik \cite{CIV03}, and subsequently extended in \cite{CIV08} to random-cluster models satisfying its wired-connectivity hypothesis $\beta<\hat\beta_c$ (which includes the subcritical FK-Ising model); \cite{CIV08} also announced an implication for temperature analyticity, leaving the proof to future work. For nonzero field ($h\ne0$, any $\beta>0$), directional analyticity and Ornstein--Zernike asymptotics were proved by Ott \cite{OttField}, using the double random-current representation and the memory-percolation factorization of Ott and Velenik \cite[Appendix~C]{OV18}.
+
+In two dimensions at zero field, explicit analytic formulas for $\tau_{\beta,0}(s)$ on the separate off-critical intervals $\beta<\beta_c$ and $\beta>\beta_c$ follow from the exact correlation calculations of Wu \cite{Wu66} and Wu, McCoy, Tracy and Barouch \cite{WMTB}. In dimensions $d\ge3$, the previously established temperature-analyticity results were perturbative (near $\beta=0$ or $\beta=\infty$; see the references in \cite[Section~1.1]{dAlimonteGassmann}). Very recently, d'Alimonte and Gassmann \cite{dAlimonteGassmann} proved joint real analyticity of $(\beta,s)\mapsto\tau_{\beta,0}(s)$ on the entire subcritical zero-field slice $(0,\beta_c)\times S^{d-1}$ (for general FK-percolation and Potts models) by complexifying the FK--Ruelle transfer operator of \cite{CIV08} and applying Kato's analytic perturbation theory.
+
+Theorem~\ref{thm:main} treats the complementary open nonzero-field region $\mathcal U=\{\beta>0,\ h\ne0\}$ in any dimension $d\ge2$, at all temperatures (including $\beta\ge\beta_c$), and proves joint real analyticity in $(\beta,h,s)$ simultaneously. While our comparison of complete cluster weights and deduction of continuity in Lemmas~\ref{oz:comp}--\ref{oz:cont} have a methodological parallel in \cite[Appendix~A.1]{dAlimonteGassmann} (and the final passage from the polar boundary to its support function is closely related to \cite[Appendix~A.3]{dAlimonteGassmann}), our continuation argument is very different: by passing through the reciprocal Fourier--Laplace transform and a several-complex-variables cross lemma, we avoid complexifying the renewal kernel or the Ruelle operator altogether, keeping all probabilistic estimates strictly on real parameters.
+
+\subsection{Outline of the proof}
+The argument has three modular steps, occupying Sections~\ref{sec:lee}--\ref{sec:cross}:
+\begin{enumerate}
+\item \emph{Complex parameters near the origin in $\xi$ \textup{(}Section~\ref{sec:lee}\textup{)}.} By extending Asano's contraction proof \cite{Asano} of the Lee--Yang circle theorem \cite{LeeYang} to allow a small imaginary part of the coupling $\beta$ when $\operatorname{Re}h>0$ (Lemma~\ref{lee:zeros}), we obtain volume-independent bounds on finite-volume covariances in a complex ball $U_1\subset\C^2$ around $u_0=(\beta_0,h_0)\in\mathcal U$. Montel's theorem passes to the infinite volume, and combining the real-parameter decay $G_u(x)\le\cosh(h)^{-|x|_1}$ \cite[Lemma~3.2]{OttField} with the two-constants theorem (Lemma~\ref{lee:two}, in the spirit of \cite{LebowitzPenrose,PenroseLebowitz}) gives an analytic continuation of $G_u(x)$ to a complex ball $U\subset\C^2$ with uniform exponential decay $|G_u(x)|\le Ce^{-\nu|x|}$ (Proposition~\ref{lee:main}). Consequently, the Fourier--Laplace transform $\hat G_u(\xi)=\sum_{x\in\Z^d}G_u(x)e^{\xi\cdot x}$ and its reciprocal $F(u,\xi)=1/\hat G_u(\xi)$ are jointly analytic and bounded on $U\times D_0$ for a small ball $D_0\subset\C^d$ about $0$.
+\item \emph{Uniform real-parameter Ornstein--Zernike continuation \textup{(}Section~\ref{sec:oz}\textup{)}.} For real $u=(\beta,h)$ near $u_0\in\mathcal U$, we first prove a self-contained spin-interpolation estimate combining the FKG inequality and \cite[Lemma~3.2]{OttField} (Lemma~\ref{oz:interp}), and use it to compare complete double-current cluster weights $w_u(C;x)=a_u(C;x)q_u(S)$ directly across $u$, obtaining $e^{-L|u-u_0||S|}\le w_u(C;x)/w_{u_0}(C;x)\le e^{L|u-u_0||S|}$ and a uniform volume tail $\sum_{|S|\ge k}w_u(C;x)\le\cosh(h_-)^{-2k}$ (Lemma~\ref{oz:comp}). This immediately yields local Lipschitz continuity of $(u,x)\mapsto\tau_u(x)$ (Lemma~\ref{oz:cont}). Freezing a \emph{single} enlarged cone $Y$ at $u_0$, we transfer the fixed-parameter mass gap of \cite[Theorem~2.2]{OttField} to nearby $u$ by cluster comparison, prove uniform forgetting and bounded history ratios for the fixed-cone decomposition kernel via Lemma~\ref{oz:interp}, and apply the memory-percolation expansion \cite[Appendix~C]{OV18} word by word to obtain a uniform renewal factorization with uniform exponential tails and uniform positive covariance (Proposition~\ref{oz:renewal}). This yields a \emph{single} connected open set $D\subset\C^d$ containing $[0,\xi_0]$ and a \emph{single} bound $M$ such that $1/\hat G_u$ continues analytically to $F_u$ on $D$ with $|F_u|\le M$ for every real $u$ near $u_0$, vanishing simply along $\partial W_u$ near $\xi_0$ with strictly positive curvature (Proposition~\ref{oz:main}).
+\item \emph{From real to complex parameters \textup{(}Section~\ref{sec:cross}\textup{)}.} We now have a bounded function $F(u,\xi)$ on the cross $(U\times D_0)\cup(I\times D)$, jointly analytic on $U\times D_0$ and analytic in $\xi\in D$ for each real $u\in I=U\cap\R^2$. A short elementary cross lemma (Lemma~\ref{cr:cross}, a special case of the Siciak--Zahariuta theorem \cite{Siciak69,Zahariuta76} proved directly from Cauchy's formula and Lemma~\ref{lee:two} along a chain of polydiscs) continues $F(u,\xi)$ to a jointly analytic function near $(u_0,\xi_0)\in\C^2\times\C^d$. Because $\partial W_{u_0}$ is strictly curved at $\xi_0$, the Lagrange-multiplier equations $F(u,\xi)=0$, $\partial_\xi F(u,\xi)+\lambda s=0$ have an invertible Jacobian, so the real-analytic implicit function theorem gives a real-analytic support point $\xi(u,s)\in\partial W_u$ and hence a real-analytic inverse correlation length $\tau_u(s)=\xi(u,s)\cdot s$.
+\end{enumerate}
+
+\subsection{What remains open}
+Two parts of Ott and Velenik's problem \cite[Section~6]{OVSurvey} remain open:
+\begin{itemize}[leftmargin=*]
+\item \emph{Across the zero-field high-temperature axis $\{h=0,\ \beta<\beta_c\}$.} While Proposition~\ref{lee:main} extends to $u_0=(\beta_0,0)$ ($\beta_0<\beta_c$) by complete analyticity \cite{DobrushinShlosman87} (verified via \cite{DingSongSun,AizenmanBarskyFernandez}), and Remark~\ref{oz:zero} notes how a corresponding uniform real-parameter renewal estimate along $h=0$ would give an alternative route to $(\beta,s)$-analyticity on that slice, extending the present argument to joint analyticity in $(\beta,h)$ across $h=0$ would require an analogue of \textup{(R1)--(R2)} uniform as $h\to0$. The double-current constants in \cite{OttField} degenerate as $h\to0$; unifying the $h=0$ FK-cluster renewal of \cite{CIV08} with a ghost-edge expansion for small $h$ is left for future work.
+\item \emph{Along the low-temperature coexistence line $\{h=0,\ \beta>\beta_c\}$ for $d\ge3$.} In dimensions $d\ge3$, exponential decay of pure-phase truncated correlations is known throughout $\beta>\beta_c$, whereas for sharp Ornstein--Zernike asymptotics the results surveyed in \cite[Section~4.4]{OVSurvey} are perturbative at sufficiently large $\beta$. The pair function $G_{\beta,h}(x)$ is not analytic in $h$ across the coexistence line because of the first-order phase transition, so the present method cannot cross it; nonperturbative directional and temperature analyticity of $\tau_{\beta,0}(s)$ \emph{along} the pure plus phase ($h=0$, $\beta>\beta_c$, $d\ge3$) remain outside our argument and open.
+\end{itemize}
+
+\section{Complex temperatures and fields}\label{sec:lee}
+In this section we show that for every parameter pair $u_0=(\beta_0,h_0)\in\mathcal U=\{\beta>0,\ h\ne0\}$, the truncated two-point function $G_u(x)=\langle\sigma_0;\sigma_x\rangle_u$ extends analytically to a complex neighborhood of $u_0$ while retaining uniform exponential decay in $x$. This combines a complex-coupling version of the Lee--Yang theorem with the two-constants theorem.
+
+\subsection{Two constants}
+\begin{lemma}\label{lee:two}
+For each $\varepsilon\in(0,1)$ there is $\delta>0$ with the following property. Let $u_0\in\R^k$, let $g$ be analytic in the ball $\{u\in\C^k:|u-u_0|<\rho\}$ \textup{(}$\rho>0$\textup{)}, and let $|g|\le M$ \textup{(}$M\ge0$\textup{)} there and $|g|\le Mq$ at the real points of the ball, with $0<q\le1$. Then
+\[
+ |g(u)|\le M\,q^{1-\varepsilon}\qquad\text{if }|\operatorname{Re}u-u_0|<\tfrac\rho2\text{ and }|\operatorname{Im}u|\le\delta\rho .
+\]
+\end{lemma}
+\begin{proof}
+If $M=0$ the bound is trivial; assume $M>0$. Write $u=a+ib$ with $a,b\in\R^k$. If $b=0$ then $u$ is real and $|g(u)|\le Mq\le Mq^{1-\varepsilon}$ since $q\le1$. Suppose $b\ne0$. For $|\zeta|<1$ the point $a+\frac\rho2\zeta\frac b{|b|}$ lies in the ball of radius $\rho$ about $u_0$, and is real for real $\zeta\in(-1,1)$. Hence $G(\zeta):=g\big(a+\frac\rho2\zeta\frac b{|b|}\big)$ is analytic on the unit disc, with $|G|\le M$ throughout and $|G|\le Mq$ on $(-1,1)$. If $G\equiv0$ the bound is trivial; assume $G\not\equiv0$.
+
+Let $\omega(\zeta)=1-\frac2\pi\arg\frac{1+\zeta}{1-\zeta}$ on the upper half-disc $\mathbb D_+=\{|\zeta|<1,\ \operatorname{Im}\zeta>0\}$, where the argument lies in $(0,\frac\pi2)$. Then $\omega$ is harmonic and positive on $\mathbb D_+$, takes the boundary value $1$ on $(-1,1)$ and $0$ on the open upper semicircle, and satisfies $\omega(is)=1-\frac4\pi\arctan s$ for $s\in(0,1)$. Fix $r\in(0,1)$. On the smaller half-disc $\mathbb D_{+,r}=\{|\zeta|<r,\ \operatorname{Im}\zeta>0\}$, the function $v_r(\zeta):=\log|G(\zeta)|-\log M-\omega(\zeta/r)\log q$ is subharmonic, bounded above by $\log(1/q)$, and satisfies $\limsup_{\zeta\to w}v_r(\zeta)\le0$ at every boundary point $w\in\partial\mathbb D_{+,r}\setminus\{-r,r\}$. For any $\eta>0$, the subharmonic function $v_r(\zeta)-\eta\log\frac{2r}{|\zeta-r|}-\eta\log\frac{2r}{|\zeta+r|}$ tends to $-\infty$ at $\pm r$, so the maximum principle gives $v_r(\zeta)\le\eta\big(\log\frac{2r}{|\zeta-r|}+\log\frac{2r}{|\zeta+r|}\big)$ on $\mathbb D_{+,r}$. Letting $\eta\downarrow0$ and then $r\uparrow1$ yields $\log|G(is)|\le\log M+\omega(is)\log q$ for all $s\in(0,1)$. With $\delta=\min\big(\frac14,\frac12\tan\frac{\pi\varepsilon}4\big)$ and $s=2|b|/\rho\le2\delta$, we have $\omega(is)\ge1-\varepsilon$ and $g(u)=G(is)$, giving $|g(u)|\le Mq^{1-\varepsilon}$.
+\end{proof}
+
+\subsection{Complex-coupling Lee--Yang theorem}
+Let $\Lambda$ be a finite graph with edge set $\mathcal E$ and maximum vertex degree at most $2d$, and assign a complex coupling $\beta_e$ to each edge $e\in\mathcal E$ and a complex field $h_x$ to each vertex $x\in\Lambda$. Writing $A_e=e^{-2\beta_e}$ and $z_x=e^{-2h_x}$, the partition function is
+\begin{equation}\label{lee:P}
+ Z=\sum_{\sigma\in\{-1,1\}^\Lambda} e^{\sum_{e=xy}\beta_e\sigma_x\sigma_y+\sum_xh_x\sigma_x}=e^{\sum_e\beta_e+\sum_xh_x}\,P(z),\qquad P(z)=\sum_{X\subset\Lambda}\ \prod_{e\in\partial X}A_e\prod_{x\in X}z_x ,
+\end{equation}
+where $X=\{x\in\Lambda:\sigma_x=-1\}$ and $\partial X$ is the set of edges with exactly one endpoint in $X$.
+\begin{lemma}\label{lee:zeros}
+Let $0<r<1$, and let $|A_e|<1$ and $|\operatorname{Im}A_e|\le\frac14(1-|A_e|^2)(1-r^2)$ for every $e\in\mathcal E$. Then $P(z)\ne0$ whenever $|z_x|<r^{2d}$ for all $x\in\Lambda$.
+\end{lemma}
+\begin{proof}
+\emph{One edge.} Let $p(z_1,z_2)=1+A(z_1+z_2)+z_1z_2$, where $A=A_e$. For $|z|<r$ we have
+\[
+ |1+Az|^2-|A+z|^2=(1-|A|^2)(1-|z|^2)-4\operatorname{Im}A\,\operatorname{Im}z\ge(1-|A|^2)(1-r^2)-4|\operatorname{Im}A|\ge0 .
+\]
+If $p(z_1,z_2)=0$ with $|z_1|<r$, then $(A+z_1)z_2=-(1+Az_1)$. The right side is nonzero since $|A|<1$ and $|z_1|<1$. Thus $A+z_1\ne0$ and $|z_2|\ge1>r$. Hence $p(z_1,z_2)\ne0$ for $|z_1|,|z_2|<r$.
+
+\emph{Contraction \textup{(}Asano\textup{)}.} Suppose $c_0+c_1z_1+c_2z_2+c_{12}z_1z_2\ne0$ whenever $|z_1|<r_1$ and $|z_2|<r_2$. Then $c_0+c_{12}z\ne0$ whenever $|z|<r_1r_2$. Indeed, the cases $c_{12}=0$ and $z=0$ follow immediately from $c_0\ne0$ (setting $z_1=z_2=0$). If $c_{12}\ne0$ and $0<|z|<r_1r_2$, choose $\rho_1\in(0,r_1)$ and $\rho_2\in(0,r_2)$ with $\rho_1\rho_2=|z|$. The quadratic polynomial $c_0+(c_1\rho_1+c_2\rho_2)\zeta+c_{12}\rho_1\rho_2\zeta^2$ has no zero with $|\zeta|\le1$, so both of its zeros lie outside the closed unit disc; their product $c_0/(c_{12}\rho_1\rho_2)$ has modulus strictly greater than $1$, whence $|c_0|>|c_{12}|\rho_1\rho_2=|c_{12}z|$ and $c_0+c_{12}z\ne0$. For a multiaffine polynomial in additional variables $w$, holding $w$ fixed gives the same conclusion in the contracted variable $z$.
+
+\emph{All edges.} Start from the product of $p_e(z_{e,1},z_{e,2})$ over all $e\in\mathcal E$, with distinct variables for the two ends of each edge, together with a factor $1+z_x$ for each isolated vertex $x\in\Lambda$. This product is nonzero when every edge-end variable has modulus $<r$ and every isolated-vertex variable has modulus $<1$. At each vertex $x$ of degree $n_x\ge1$, contract its $n_x$ edge-end variables one by one to a single variable $z_x$. Each contraction retains only the terms in which the two contracted ends carry the same spin, so after all contractions the result is $P(z)$. By the contraction step, $P(z)\ne0$ whenever $|z_x|<r^{n_x}$ for all $x\in\Lambda$; since $n_x\le2d$ and $r\in(0,1)$, this includes $|z_x|<r^{2d}$ for all $x\in\Lambda$.
+\end{proof}
+For real $A_e\in(0,1)$ one may let $r\uparrow1$, recovering the Lee--Yang circle theorem \cite{LeeYang} via Asano's proof \cite{Asano}. The only additional observation we need is that a small imaginary part of the couplings is harmless once the real part of the field is bounded away from zero.
+
+\subsection{The pair function for complex parameters}
+\begin{proposition}\label{lee:main}
+Let $u_0=(\beta_0,h_0)\in\mathcal U=\{\beta>0,\ h\ne0\}$. There exist an open ball $U\subset\C^2$ about $u_0$ and constants $C,\nu>0$ such that for every $x\in\Z^d$ the function $u\mapsto G_u(x)$ admits an analytic continuation from $U\cap\R^2$ to $U$ satisfying
+\begin{equation}\label{lee:decay}
+ |G_u(x)|\le C\,e^{-\nu|x|}\qquad(u\in U,\ x\in\Z^d).
+\end{equation}
+\end{proposition}
+\begin{proof}
+By spin-flip symmetry assume $h_0>0$.
+
+\emph{1. Volume-independent bounds.} Set $r=e^{-h_0/(4d)}\in(0,1)$, so $r^{2d}=e^{-h_0/2}$. Since $A_0=e^{-2\beta_0}\in(0,1)$ is real, there is $\delta_\beta>0$ such that for all $\beta\in\C$ with $|\beta-\beta_0|<\delta_\beta$, the number $A=e^{-2\beta}$ satisfies $|A|<1$ and $|\operatorname{Im}A|\le\frac14(1-|A|^2)(1-r^2)$. Let $\Lambda\subset\Z^d$ be any finite subset with free boundary conditions, and assign complex fields with $\operatorname{Re}h_y\ge\frac12h_0$ at all $y\in\Lambda$, so $|z_y|=e^{-2\operatorname{Re}h_y}\le e^{-h_0}$. For any $x\in\Lambda$, write $P(z)=P_++z_xP_-$, where $P_\pm$ do not depend on $z_x$. By Lemma~\ref{lee:zeros}, $P(z)\ne0$ for all complex $z_x$ with $|z_x|<e^{-h_0/2}$ (holding all other $z_y$ fixed). Setting $z_x=0$ gives $P_+\ne0$. If $P_-=0$, then $\langle\sigma_x\rangle_\Lambda=1$ and the estimate \eqref{lee:mean} below is immediate. Otherwise, the root $-P_+/P_-$ must satisfy $|P_+/P_-|\ge e^{-h_0/2}$, i.e., $|P_-/P_+|\le e^{h_0/2}$. Hence $|z_xP_-/P_+|\le e^{-h_0/2}$ and
+\begin{equation}\label{lee:mean}
+ |\langle\sigma_x\rangle_\Lambda|=\Big|\frac{\partial}{\partial h_x}\log Z\Big|=\Big|\frac{P_+-z_xP_-}{P_++z_xP_-}\Big|\le\frac{1+e^{-h_0/2}}{1-e^{-h_0/2}}=:C_1 .
+\end{equation}
+Now let $|\beta-\beta_0|<\delta_\beta$ and $|h-h_0|\le\frac14h_0$, and take field $h$ at every site of $\Lambda$ except $y$, where the field is $h+t$ with $|t|\le\frac14h_0$ (so $\operatorname{Re}(h+t)\ge\frac12h_0$). Then $t\mapsto\langle\sigma_x\rangle_\Lambda$ is analytic on $\{|t|\le\frac14h_0\}$ and bounded by $C_1$, and its derivative at $t=0$ is $\langle\sigma_x;\sigma_y\rangle_\Lambda$. By Cauchy's estimate, $|\langle\sigma_x;\sigma_y\rangle_\Lambda|\le4C_1/h_0$. Thus there is an open ball $U_1\subset\C^2$ about $u_0$ (contained in $\{|\beta-\beta_0|<\delta_\beta,\ |h-h_0|<\frac14h_0\}$ with $\operatorname{Re}\beta>0$ and $\operatorname{Re}h>\frac34h_0$) on which every finite-volume covariance $\langle\sigma_0;\sigma_x\rangle_{\Lambda,u}$ is analytic and bounded by $C:=\max(1,4C_1/h_0)$.
+
+\emph{2. Infinite-volume limit.} Fix $x\in\Z^d$ and let $\Lambda_n=[-n,n]^d$ ($n\ge\max(1,|x|_\infty)$). For every real $u=(\beta,h)\in U_1\cap\R^2$, we have $\beta>0$ and $h>0$, so the infinite-volume Gibbs state is unique and $\langle\sigma_0;\sigma_x\rangle_{\Lambda_n,u}\to G_u(x)$ as $n\to\infty$ \cite{LebowitzMartinLof}. Because the functions $u\mapsto\langle\sigma_0;\sigma_x\rangle_{\Lambda_n,u}$ are uniformly bounded by $C$ on $U_1$, Montel's theorem (via Cauchy's estimates) implies that they form a normal family on $U_1$. Any two subsequential limits are analytic on $U_1$ and agree on the real open set $U_1\cap\R^2$, hence coincide throughout the ball $U_1$ by the identity theorem. Therefore $\langle\sigma_0;\sigma_x\rangle_{\Lambda_n,u}$ converges locally uniformly on $U_1$ to an analytic continuation of $G_u(x)$ satisfying $|G_u(x)|\le C$ on $U_1$.
+
+\emph{3. Uniform exponential decay for complex parameters.} For every real $u=(\beta,h)\in U_1\cap\R^2$, we have $h\ge\frac34h_0>0$, and the random-current bound \cite[Lemma~3.2]{OttField} gives
+\[
+ 0\le G_u(x)\le\cosh(h)^{-|x|_1}\le e^{-2\nu|x|},\qquad 2\nu:=\log\cosh\!\big(\tfrac34h_0\big)>0,
+\]
+using $|x|_1\ge|x|$. Since $C\ge1$, we have $|G_u(x)|\le C$ on $U_1$ and $|G_u(x)|\le Ce^{-2\nu|x|}$ on $U_1\cap\R^2$. Applying Lemma~\ref{lee:two} with $k=2$, $\varepsilon=\frac12$, $M=C$, and $q=e^{-2\nu|x|}\in(0,1]$ yields \eqref{lee:decay} on a smaller ball $U\subset U_1$ about $u_0$, following \cite{LebowitzPenrose,PenroseLebowitz} (where exponential decay for real $\beta$ and complex $h$ is established; see also the references in \cite[Section~1.7.1]{dAlimonteGassmann}).
+\end{proof}
+
+
+\section{Uniform Ornstein--Zernike structure}\label{sec:oz}
+In this section the parameters $u=(\beta,h)$ are real, with $\beta>0$ and $h\ne0$ (by spin-flip symmetry we take $h>0$). We establish the uniform real-parameter properties (R1) and (R2) required by Section~\ref{sec:cross}. Rather than re-tracking parameter dependence through the moving-cone coarse-graining of \cite{OttField,CIV08}, we compare complete double random-current cluster weights directly across nearby $u$, freeze a \emph{single} enlarged cone $Y$ at $u_0$, transfer the fixed-parameter mass gap of \cite[Theorem~2.2]{OttField} to nearby $u$, and apply the memory-percolation expansion \cite[Appendix~C]{OV18} conditionally on each fixed word. Throughout, $\tau_u$ and its polar body $W_u=\{\xi\in\R^d:\xi\cdot x\le\tau_u(x)\text{ for all }x\in\R^d\}$ correspond to $\xi$ and $K_\xi$ in \cite{OttField}.
+
+\subsection{Cluster-weight comparison and continuity of \texorpdfstring{$\tau_u$}{tau\_u}}
+Fix a compact rectangle $Q=[\beta_-,\beta_+]\times[h_-,h_+]\subset(0,\infty)^2$ and set $a:=\log\cosh h_->0$. For any finite spatial subgraph $G=(V_G,E_G)$ of $\Z^d$, let $G_g$ be the augmented graph obtained by adding a ghost vertex $g$ connected to each $v\in V_G$ with coupling $h$, while spatial edges $e\in E_G$ carry coupling $\beta$ \cite[Section~2.3]{OttField}. For any subset $S\subset V_G$, write $\operatorname{Inc}_G^{\rm sp}(S):=\{e\in E_G:e\cap S\ne\emptyset\}$ for the set of spatial edges of $G$ incident to $S$, and $\operatorname{Inc}_{G_g}(S)$ for all spatial and ghost edges of $G_g$ incident to $S$. For any finite $\Lambda\subset\Z^d$ we identify $\Lambda$ with the induced subgraph of $\Z^d$ on $\Lambda$.
+
+By the switching lemma \cite[Section~2.4 and eq.~(9)]{OttField}, for every finite $\Lambda\subset\Z^d$ containing $0,x$ (taking the symmetric difference $\{0\}\triangle\{x\}$, which is $\{0,x\}$ if $x\ne0$ and $\emptyset$ if $x=0$),
+\begin{equation}\label{oz:switch}
+ G_{\Lambda,u}(x)=\langle\sigma_0;\sigma_x\rangle_{\Lambda,u}
+ =\langle\sigma_0\sigma_x\rangle_{\Lambda,u}\,P^{\emptyset,\{0\}\triangle\{x\}}_{\Lambda_g,u}(0\not\leftrightarrow g)
+ =\frac{Z_{\Lambda_g,u}(\emptyset)Z_{\Lambda_g,u}(\{0\}\triangle\{x\})\{\mathbf1_{0\not\leftrightarrow g}\}}{Z_{\Lambda_g,u}(\emptyset)^2}.
+\end{equation}
+Decompose the numerator in \eqref{oz:switch} according to the connected component $C=(S,E_C)$ of $0$ in the open-edge graph $\{e\in E_{\Lambda_g}:n_e+m_e>0\}$. On $\{0\not\leftrightarrow g\}$, $C$ is a finite connected spatial subgraph of $\Lambda$ with $0,x\in S$ (when $x=0$, $C=(\{0\},\emptyset)$ is allowed), every $e\in E_C$ has $n_e+m_e>0$, every edge $e\in\operatorname{Inc}_{\Lambda_g}(S)\setminus E_C$ has $n_e=m_e=0$, and the remaining currents on $\Lambda_g\setminus S$ are arbitrary sourceless currents. Summing over the currents on $E_C$ and on $\Lambda_g\setminus S$ separately gives
+\[
+ G_{\Lambda,u}(x)=\sum_{C}w_{\Lambda,u}(C;x),\qquad
+ w_{\Lambda,u}(C;x)=a_u(C;x)\,q_{\Lambda,u}(S),
+\]
+where
+\[
+ a_u(C;x):=\sum_{\substack{n,m\in\Z_+^{E_C}\\ \partial n=\emptyset,\ \partial m=\{0\}\triangle\{x\}\\ n_e+m_e>0\ \forall e\in E_C}}w_\beta(n)w_\beta(m),\qquad
+ q_{G,u}(S):=\left(\frac{Z_{G_g\setminus S,u}(\emptyset)}{Z_{G_g,u}(\emptyset)}\right)^2
+\]
+for any finite spatial subgraph $G=(V_G,E_G)$ of $\Z^d$ and any $S\subset V_G$. Here $a_u(C;x)$ depends only on $\beta$ and the marked graph $(C;0,x)$ (with $a_u((\{0\},\emptyset);0)=1$), and $q_{G,u}(S)=P^\emptyset_{G_g,u}(n_e=0\ \forall e\in\operatorname{Inc}_{G_g}(S))^2$.
+
+We first establish a self-contained spin-interpolation estimate for $q_{G,u}(S)$ that holds uniformly over all finite subgraphs $G\subset\Z^d$ and arbitrarily large vertex sets.
+
+\begin{lemma}\label{oz:interp}
+Let $Q=[\beta_-,\beta_+]\times[h_-,h_+]\subset(0,\infty)^2$ and $a=\log\cosh h_->0$. Let $G=(V_G,E_G)$ be any finite spatial subgraph of $\Z^d$ and $u=(\beta,h)\in Q$.
+\begin{enumerate}
+\item For any nonnegative spatial couplings $J=(J_e)_{e\in E_G}$ and any nonempty $A,B\subset V_G$ with $|A|,|B|\in\{1,2\}$, writing $\sigma_A:=\prod_{i\in A}\sigma_i$,
+\begin{equation}\label{oz:spincov}
+ \big|\langle\sigma_A;\sigma_B\rangle_{G,J,h}\big|
+ \le\sum_{i\in A}\sum_{j\in B}\langle\sigma_i;\sigma_j\rangle_{G,J,h}
+ \le\sum_{i\in A}\sum_{j\in B}e^{-a|i-j|_1}.
+\end{equation}
+\item Let $\tilde Z_G(J,h):=2^{-|V_G|}\sum_{\sigma\in\{-1,1\}^{V_G}}\exp(\sum_{e\in E_G}J_e\sigma_e+h\sum_{v\in V_G}\sigma_v)$ be the normalized spin partition function. For any two disjoint spatial edge sets $E_1,E_2\subset E_G$, let $J^{(s,t)}$ equal $s\beta$ on $E_1$, $t\beta$ on $E_2$, and $\beta$ on $E_G\setminus(E_1\cup E_2)$, and put $F(s,t):=\log\tilde Z_G(J^{(s,t)},h)$. Then
+\begin{equation}\label{oz:mixed}
+ \big|F(0,0)-F(0,1)-F(1,0)+F(1,1)\big|
+ \le\beta_+^2\sum_{e\in E_1}\sum_{f\in E_2}\sum_{i\in e}\sum_{j\in f}e^{-a|i-j|_1}.
+\end{equation}
+Moreover, for every $S\subset V_G$ and every nonempty $B\subset V_G\setminus S$ with $|B|\in\{1,2\}$,
+\begin{equation}\label{oz:oneint}
+ \big|\langle\sigma_B\rangle_{G\setminus S,u}-\langle\sigma_B\rangle_{G,u}\big|
+ \le\beta_+\sum_{e\in\operatorname{Inc}_G^{\rm sp}(S)}\sum_{i\in e}\sum_{j\in B}e^{-a|i-j|_1}.
+\end{equation}
+\item With $C_{\rm int}:=8d^2\beta_+^2(1+e^a)^2$, for any $P,T\subset V_G$ with $d_{\Z^d}(P,T)>1$,
+\begin{equation}\label{oz:fac}
+ \left|\log\frac{q_{G,u}(P\cup T)}{q_{G,u}(P)\,q_{G,u}(T)}\right|
+ \le C_{\rm int}\sum_{z\in P}\sum_{y\in T}e^{-a|z-y|_1}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) For any $A\subset V_G$ with $|A|\in\{1,2\}$, both functions $\sum_{i\in A}\sigma_i+\sigma_A$ and $\sum_{i\in A}\sigma_i-\sigma_A$ are increasing in $\sigma\in\{-1,1\}^{V_G}$ (clear for $|A|=1$, and for $A=\{i,i'\}$ flipping $\sigma_i$ from $-1$ to $+1$ changes $\sigma_i+\sigma_{i'}\pm\sigma_i\sigma_{i'}$ by $2(1\pm\sigma_{i'})\ge0$). Applying the FKG inequality \cite{FKG} to the two pairs with equal signs and adding gives $-\langle\sigma_A;\sigma_B\rangle_{G,J,h}\le\sum_{i\in A,j\in B}\langle\sigma_i;\sigma_j\rangle_{G,J,h}$; applying it to the two pairs with opposite signs and adding gives $+\langle\sigma_A;\sigma_B\rangle_{G,J,h}\le\sum_{i\in A,j\in B}\langle\sigma_i;\sigma_j\rangle_{G,J,h}$. For each $i,j\in V_G$, \cite[Lemma~3.2]{OttField} (together with $\langle\sigma_i\sigma_j\rangle\le1$, $h\ge h_-$, and $d_G(i,j)\ge|i-j|_1$, where $\langle\sigma_i;\sigma_j\rangle=0$ if $i,j$ lie in different connected components) gives $\langle\sigma_i;\sigma_j\rangle_{G,J,h}\le\cosh(h)^{-d_G(i,j)}\le e^{-a|i-j|_1}$, proving \eqref{oz:spincov}.
+
+(ii) Since $\partial_s\partial_t F(s,t)=\beta^2\sum_{e\in E_1,f\in E_2}\langle\sigma_e;\sigma_f\rangle_{G,J^{(s,t)},h}$, integrating over $(s,t)\in[0,1]^2$ and applying \eqref{oz:spincov} yields \eqref{oz:mixed}. Similarly, setting $E_1=\operatorname{Inc}_G^{\rm sp}(S)$ and $E_2=\emptyset$ decouples $S$ from $G\setminus S$ at $s=0$, so $\langle\sigma_B\rangle_{G,J^{(0,1)},h}=\langle\sigma_B\rangle_{G\setminus S,u}$; integrating $\partial_s\langle\sigma_B\rangle_{G,J^{(s,1)},h}=\beta\sum_{e\in E_1}\langle\sigma_e;\sigma_B\rangle_{G,J^{(s,1)},h}$ over $s\in[0,1]$ and applying \eqref{oz:spincov} proves \eqref{oz:oneint}.
+
+(iii) Expanding the Boltzmann weight shows $\tilde Z_G(\beta\mathbf1_{E_G},h)=Z_{G_g,u}(\emptyset)$ (since even total degree at every $v\in V_G$ automatically makes the ghost degree even by the handshaking lemma). Deleting the spatial couplings on $\operatorname{Inc}_G^{\rm sp}(S)$ isolates the spins in $S$, each contributing $\cosh h$ to $\tilde Z_G$, so for any $S\subset V_G$,
+\begin{equation}\label{oz:qspin}
+ \frac12\log q_{G,u}(S)=\log\frac{\tilde Z_G\big(\beta\mathbf1_{E_G\setminus\operatorname{Inc}_G^{\rm sp}(S)},h\big)}{\tilde Z_G(\beta\mathbf1_{E_G},h)}-|S|\log\cosh h.
+\end{equation}
+Because $d_{\Z^d}(P,T)>1$, the edge sets $E_1=\operatorname{Inc}_G^{\rm sp}(P)$ and $E_2=\operatorname{Inc}_G^{\rm sp}(T)$ are disjoint with union $\operatorname{Inc}_G^{\rm sp}(P\cup T)$. By \eqref{oz:qspin}, the $\log\cosh h$ terms cancel in
+\[
+ F(0,0)-F(0,1)-F(1,0)+F(1,1)=\frac12\log\frac{q_{G,u}(P\cup T)}{q_{G,u}(P)\,q_{G,u}(T)}.
+\]
+Every $e\in E_1$ has at least one endpoint $z\in P$ (at most $2d$ edges per $z\in P$) and satisfies $\sum_{i\in e}e^{-a|i-j|_1}\le(1+e^a)e^{-a|z-j|_1}$, and similarly for $f\in E_2$ and $y\in T$. Multiplying \eqref{oz:mixed} by $2$ gives \eqref{oz:fac}.
+\end{proof}
+
+\begin{lemma}\label{oz:comp}
+For every compact rectangle $Q=[\beta_-,\beta_+]\times[h_-,h_+]\subset(0,\infty)^2$ there exists $L=L(Q,d)<\infty$ such that, with $a_0:=2a=2\log\cosh h_->0$:
+\begin{enumerate}
+\item For every finite $S\subset\Z^d$, the limit $q_u(S):=\lim_{n\to\infty}q_{[-n,n]^d,u}(S)$ exists uniformly on $Q$ and is translation invariant: $q_u(S+x)=q_u(S)$ for all $x\in\Z^d$. Setting $w_u(C;x):=a_u(C;x)q_u(V(C))$, we have for every $u\in Q$ and $x\in\Z^d$,
+\begin{equation}\label{oz:tail}
+ G_u(x)=\sum_C w_u(C;x),\qquad \sum_{C:\,|V(C)|\ge k}w_u(C;x)\le e^{-a_0 k}\quad(k\ge1).
+\end{equation}
+\item For all $u,u_0\in Q$, all $x\in\Z^d$, and every finite connected spatial subgraph $C=(S,E_C)$ with $0,x\in S$,
+\begin{equation}\label{oz:A}
+ e^{-L|u-u_0||S|}\le\frac{w_u(C;x)}{w_{u_0}(C;x)}\le e^{L|u-u_0||S|}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{1. Uniform volume tail.} In any finite box $\Lambda\ni0,x$, condition the double current $(n,m)$ under $P^{\emptyset,\{0\}\triangle\{x\}}_{\Lambda_g,u}$ on the spatial currents $(n_{\rm sp},m_{\rm sp})$. Because $|\{0\}\triangle\{x\}|\in\{0,2\}$ is even, the sums $\sum_{v\in\Lambda}\partial n_{\rm sp}(v)$ and $\sum_{v\in\Lambda}(\partial m_{\rm sp}\triangle\{0\}\triangle\{x\})(v)$ are automatically even, so the parity constraint at $g$ is redundant. Hence, given $(n_{\rm sp},m_{\rm sp})$, the ghost-edge currents $\{n_{vg},m_{vg}\}_{v\in\Lambda}$ are mutually independent Poisson($h$) variables, each conditioned solely on its required parity. On $\{0\not\leftrightarrow g\}$, the cluster of $0$ in $n+m$ coincides with its spatial cluster $C_{\rm sp}(0)$ in $n_{\rm sp}+m_{\rm sp}$, and every $v\in V(C_{\rm sp}(0))$ must have $n_{vg}=m_{vg}=0$. Each even-conditioned ghost variable vanishes with probability $\cosh(h)^{-1}$ (and an odd-conditioned one vanishes with probability $0$), so the conditional probability that $n_{vg}=m_{vg}=0$ for all $v\in V(C_{\rm sp}(0))$ is at most $\cosh(h)^{-2|V(C_{\rm sp}(0))|}$. Multiplying by $\mathbf1\{|V(C_{\rm sp}(0))|\ge k\}$, taking expectation, and using $\langle\sigma_0\sigma_x\rangle_{\Lambda,u}\le1$ in \eqref{oz:switch} yields
+\begin{equation}\label{oz:fin_tail}
+ \sum_{C:\,|V(C)|\ge k}w_{\Lambda,u}(C;x)\le\cosh(h)^{-2k}\le e^{-a_0 k}\qquad(k\ge1).
+\end{equation}
+
+\emph{2. Infinite-volume limit and translation invariance of $q_u(S)$.} For $S=\emptyset$ the assertion follows from $q_{G,u}(\emptyset)=1$, so assume $S\ne\emptyset$. Put $r_S:=\max_{z\in S}|z|_\infty$, and let $\Lambda_n=[-n,n]^d$ with $m>n>r_S+1$. On $G=\Lambda_m$, take $E_1=\operatorname{Inc}_{\Lambda_m}^{\rm sp}(S)$ and $E_2=\partial^{\rm edge}_{\Lambda_m}\Lambda_n$ (the spatial edges of $\Lambda_m$ with one endpoint in $\Lambda_n$ and one in $\Lambda_m\setminus\Lambda_n$). Since $n>r_S+1$, $E_1$ and $E_2$ are disjoint. Setting $t=0$ disconnects $\Lambda_n$ from $\Lambda_m\setminus\Lambda_n$, so $\tilde Z_{\Lambda_m}(J^{(s,0)},h)=\tilde Z_{\Lambda_n}(J^{(s,0)}|_{\Lambda_n},h)\,\tilde Z_{\Lambda_m\setminus\Lambda_n}(\beta,h)$. The outside factor cancels in $F(0,0)-F(1,0)$, and \eqref{oz:qspin} gives
+\[
+ F(0,0)-F(0,1)-F(1,0)+F(1,1)=\frac12\log\frac{q_{\Lambda_n,u}(S)}{q_{\Lambda_m,u}(S)}.
+\]
+Every $i\in e\in E_1$ satisfies $|i|_\infty\le r_S+1$ and every $j\in f\in E_2$ satisfies $|j|_\infty\ge n$, so $|i-j|_1\ge n-r_S-1$, while $|E_1|\le2d|S|$ and $|E_2|\le2d(2n+1)^{d-1}$. By \eqref{oz:mixed},
+\[
+ \left|\log\frac{q_{\Lambda_n,u}(S)}{q_{\Lambda_m,u}(S)}\right|
+ \le 32d^2\beta_+^2\,|S|\,(2n+1)^{d-1}\,e^{-a(n-r_S-1)}.
+\]
+Hence $q_{\Lambda_n,u}(S)\to q_u(S)$ uniformly on $Q$. Likewise, for any $x\in\Z^d$ and $m>n+|x|_\infty$ (with $n>r_S+1$), putting $\Lambda_n'=x+\Lambda_n\subset\Lambda_m$ gives $q_{\Lambda_n',u}(S+x)=q_{\Lambda_n,u}(S)$ by lattice translation symmetry, and the same interpolation with $E_1=\operatorname{Inc}_{\Lambda_m}^{\rm sp}(S+x)$ and $E_2=\partial^{\rm edge}_{\Lambda_m}\Lambda_n'$ yields the identical bound on $|\log(q_{\Lambda_n,u}(S)/q_{\Lambda_m,u}(S+x))|$; letting $m\to\infty$ and then $n\to\infty$ proves $q_u(S+x)=q_u(S)$. Since $G_{\Lambda_n,u}(x)\to G_u(x)$ \cite{LebowitzMartinLof} and only finitely many connected spatial subgraphs $C\ni0$ satisfy $|V(C)|<k$, passing $n\to\infty$ in \eqref{oz:fin_tail} proves \eqref{oz:tail}.
+
+\emph{3. Derivative bounds and \eqref{oz:A}.} For any finite connected $C=(S,E_C)$ with $0,x\in S$, summing over the parity states $\bar n_e,\bar m_e\in\{0,1,2\}$ (zero, odd, positive even) on each edge $e\in E_C$ gives single-edge weights $1$, $\sinh\beta$, and $\cosh\beta-1$. Their nonzero logarithmic $\beta$-derivatives are $\coth\beta$ and $\sinh\beta/(\cosh\beta-1)=\coth(\beta/2)$, both bounded by $\coth(\beta_-/2)$ on $Q$. Since $|E_C|\le d|S|$, differentiating the positive sum $a_u(C;x)$ yields
+\[
+ 0\le\frac{\partial}{\partial\beta}\log a_u(C;x)\le 2d\coth(\beta_-/2)\,|S|,\qquad \frac{\partial}{\partial h}\log a_u(C;x)=0.
+\]
+For $q_{\Lambda,u}(S)$ in a box $\Lambda=\Lambda_n\supset S$, differentiating $\frac12\log q_{\Lambda,u}(S)=\log\tilde Z_{\Lambda\setminus S}(\beta,h)-\log\tilde Z_\Lambda(\beta,h)$ gives
+\begin{align*}
+ \frac12\frac{\partial}{\partial\beta}\log q_{\Lambda,u}(S)
+ &=-\sum_{f\in\operatorname{Inc}_\Lambda^{\rm sp}(S)}\langle\sigma_f\rangle_{\Lambda,u}
+  +\sum_{f\in E_{\Lambda\setminus S}}\big(\langle\sigma_f\rangle_{\Lambda\setminus S,u}-\langle\sigma_f\rangle_{\Lambda,u}\big),\\
+ \frac12\frac{\partial}{\partial h}\log q_{\Lambda,u}(S)
+ &=-\sum_{v\in S}\langle\sigma_v\rangle_{\Lambda,u}
+  +\sum_{v\in\Lambda\setminus S}\big(\langle\sigma_v\rangle_{\Lambda\setminus S,u}-\langle\sigma_v\rangle_{\Lambda,u}\big).
+\end{align*}
+The first sums contain at most $2d|S|$ and $|S|$ terms respectively, each in $[-1,1]$. For the second sums, applying \eqref{oz:oneint} to every $f\in E_{\Lambda\setminus S}$ and every $v\in\Lambda\setminus S$, noting that each $z\in S$ lies in at most $2d$ edges $e\in\operatorname{Inc}_\Lambda^{\rm sp}(S)$ with $\sum_{i\in e}e^{-a|i-j|_1}\le(1+e^a)e^{-a|z-j|_1}$ and each $j\in\Lambda\setminus S$ lies in at most $2d$ edges $f\in E_{\Lambda\setminus S}$, yields
+\[
+ \left|\frac{\partial}{\partial\beta}\log q_{\Lambda,u}(S)\right|+\left|\frac{\partial}{\partial h}\log q_{\Lambda,u}(S)\right|
+ \le C_1(Q,d)\,|S|
+\]
+uniformly on $Q$ and in $\Lambda=\Lambda_n$ (using $\sum_{j\in\Z^d}e^{-a|j|_1}=\coth(a/2)^d<\infty$). Combining both derivatives gives $|\nabla_u\log w_{\Lambda,u}(C;x)|\le L|S|$ uniformly on $Q$ and in $\Lambda=\Lambda_n$. Integrating along the line segment from $u_0$ to $u$ in $Q$ and sending $n\to\infty$ proves \eqref{oz:A}.
+\end{proof}
+
+\begin{lemma}\label{oz:cont}
+Let $d\ge2$. The function $(u,x)\mapsto\tau_u(x)$ is locally Lipschitz on $\mathcal U\times\R^d$. In particular, as $u\to u_0\in\mathcal U$, $\tau_u\to\tau_{u_0}$ uniformly on the unit sphere $S^{d-1}$, and $W_u\to W_{u_0}$ in the Hausdorff distance.
+\end{lemma}
+\begin{proof}
+By spin-flip symmetry assume $h>0$, and fix a compact rectangle $Q=[\beta_-,\beta_+]\times[h_-,h_+]\subset(0,\infty)^2$. By \cite[Theorem~1.2 and Lemmas~3.1--3.2]{OttField}, for every $u\in Q$ the function $\tau_u$ is a norm on $\R^d$ satisfying
+\begin{equation}\label{oz:basic}
+ G_u(x+y)\ge G_u(x)\,G_u(y),\qquad G_u(x)\le e^{-\tau_u(x)},\qquad G_u(x)\le\cosh(h)^{-|x|_1}
+\end{equation}
+for all $x,y\in\Z^d$. Hence $\tau_u(x)\ge(\log\cosh h_-)|x|_1$ on $Q$. Conversely, for every $x\in\Z^d\setminus\{0\}$ the first inequality in \eqref{oz:basic} gives $G_u(x)\ge(\min_i G_u(e_i))^{|x|_1}$, and on the compact set $Q$ the nearest-neighbor covariance $G_u(e_i)$ is continuous (Proposition~\ref{lee:main}) and strictly positive, hence bounded below by a constant $c_Q'>0$. Thus there exist $0<c_Q\le C_Q<\infty$ such that
+\begin{equation}\label{oz:equiv}
+ c_Q|x|\le\tau_u(x)\le C_Q|x|\qquad\text{for all }u\in Q,\ x\in\R^d.
+\end{equation}
+
+Set $B:=2C_Q/a_0$ with $a_0=2\log\cosh h_-$. For any $u,u_0\in Q$ and $x\in\Z^d\setminus\{0\}$, splitting the cluster sum \eqref{oz:tail} at $|V(C)|\le B|x|$ and applying \eqref{oz:A} and \eqref{oz:tail} gives
+\[
+ G_u(x)\le e^{LB|u-u_0||x|}\sum_{|V(C)|\le B|x|}w_{u_0}(C;x)+e^{-a_0B|x|}
+ \le e^{LB|u-u_0||x|}G_{u_0}(x)+e^{-2C_Q|x|}.
+\]
+Applying this to $nx$ ($n\ge1$), taking $\frac1n\log$, and letting $n\to\infty$ gives
+\[
+ -\tau_u(x)\le\max\big(LB|u-u_0||x|-\tau_{u_0}(x),\,-2C_Q|x|\big)=LB|u-u_0||x|-\tau_{u_0}(x),
+\]
+because $\tau_{u_0}(x)\le C_Q|x|<2C_Q|x|$. Thus $\tau_u(x)\ge\tau_{u_0}(x)-LB|u-u_0||x|$. Swapping $u$ and $u_0$ yields $|\tau_u(x)-\tau_{u_0}(x)|\le LB|u-u_0||x|$ for all $x\in\Z^d$, hence for all $x\in\R^d$ by positive homogeneity and continuity. Together with the uniform Lipschitz bound $|\tau_u(x)-\tau_u(y)|\le C_Q|x-y|$ from \eqref{oz:equiv}, this proves local Lipschitz continuity of $(u,x)\mapsto\tau_u(x)$ and Hausdorff convergence $d_H(W_u,W_{u_0})=\sup_{|s|=1}|\tau_u(s)-\tau_{u_0}(s)|\le LB|u-u_0|$.
+\end{proof}
+
+\subsection{Fixed-cone decomposition and uniform renewal representation}
+Fix $u_0=(\beta_0,h_0)\in(0,\infty)^2$ and $\xi_0\in\partial W_{u_0}$, and choose a compact rectangle $Q=[\beta_-,\beta_+]\times[h_-,h_+]\subset(0,\infty)^2$ containing $u_0$ in its interior. For $u\in Q$, define the rescaled boundary point
+\begin{equation}\label{oz:tu}
+ t_u:=\lambda_u\,\xi_0\in\partial W_u,\qquad \lambda_u:=\Big(\max_{s\in S^{d-1}}\frac{\xi_0\cdot s}{\tau_u(s)}\Big)^{-1},
+\end{equation}
+so that $\lambda_u\to1$ and $t_u\to\xi_0$ as $u\to u_0$ by Lemma~\ref{oz:cont}.
+
+\begin{proposition}\label{oz:renewal}
+Let $u_0=(\beta_0,h_0)\in(0,\infty)^2$ and $\xi_0\in\partial W_{u_0}$. There exist a compact neighborhood $I\subset Q$ of $u_0$ and positive constants $c_*,\nu_*,C_*,q_0,m_0,m_1,c_{\rm curv}>0$ such that for every $u\in I$ there exist finite nonnegative measures $\rho_{L,u},\rho_{R,u}$ on $\Z^d$ and a probability measure $p_u$ on $\Z^d$ satisfying:
+\begin{enumerate}
+\item For every $x\in\Z^d$,
+\begin{equation}\label{oz:fact}
+ e^{t_u\cdot x}\,G_u(x)=\sum_{M\ge0}\big(\rho_{L,u}*\rho_{R,u}*p_u^{*M}\big)(x)+E_u(x),\qquad 0\le E_u(x)\le C_*e^{-c_*|x|}.
+\end{equation}
+\item For all $y\in\Z^d$,
+\begin{equation}\label{oz:tails}
+ \rho_{L,u}(y)\vee\rho_{R,u}(y)\vee p_u(y)\le C_*e^{-\nu_*|y|}.
+\end{equation}
+\item $\rho_{L,u}(\Z^d)\ge q_0$, $\rho_{R,u}(\Z^d)\ge1$, the mean $\mu_u:=\sum_{y\in\Z^d}y\,p_u(y)$ satisfies $t_u\cdot\mu_u\ge m_1$ and $|\mu_u|\ge m_0$, and the covariance matrix of $p_u$ satisfies $\operatorname{Cov}(p_u)\succeq c_{\rm curv}I_d$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+We proceed in four steps: freezing one cone $Y$ at $u_0$ and transferring the mass gap, proving uniform forgetting and bounded history ratios, applying the memory-percolation expansion word by word, and verifying the normalization and curvature bounds.
+
+\emph{1. Freezing one cone $Y$ at $u_0$ and transferring the mass gap.}
+Apply \cite[Theorem~2.2 and Sections~6.2--6.3, pp.~18--21]{OttField} at the \emph{single} parameter $u_0$ and boundary point $t_0=\xi_0\in\partial W_{u_0}$: in the last display of \cite[Section~6.3, p.~21]{OttField}, the measures on the convolution side are the fixed untilted measures $\rho_{L,0},\rho_{R,0},p_0$ constructed at $t_0$, and the error for $x$ dual to $t\in\partial W_{u_0}$ is bounded by $\|f\|_\infty e^{-c|x|}e^{(t_0-t)\cdot x}$, so restricting to $|t-t_0|\le c/2$ yields $\delta_0\in(0,1)$, an open neighborhood $V_0\subset\partial W_{u_0}$ of $\xi_0$, uniform constants $c_0,\nu_0>0$, and a single triple of finite nonnegative measures $\rho_{L,0},\rho_{R,0}$ and a probability measure $p_0$ (serving for all $t\in V_0$ and all $x$ dual to $t$) for the cone $Y_0:=\{y\in\R^d:\xi_0\cdot y>(1-\delta_0)\tau_{u_0}(y)\}$. Choose a signed coordinate vector $e\in\{\pm e_1,\dots,\pm e_d\}$ maximizing $\xi_0\cdot e>0$. Fix $\kappa\in(0,1-\delta_0)$ small enough that the open convex cone
+\[
+ Y:=\{y\in\R^d:\ \xi_0\cdot y>\kappa\,\tau_{u_0}(y)\}
+\]
+contains $Y_0$, every signed coordinate vector $f\in\{\pm e_1,\dots,\pm e_d\}$ with $\xi_0\cdot f>0$, and every vector $e\pm e_i$ with $\xi_0\cdot e_i=0$. Note that $Y+Y\subset Y$, $Y\cap(-Y)=\emptyset$, and every $y\in Y\setminus\{0\}$ satisfies $\xi_0\cdot y>\kappa c_Q|y|>0$.
+
+For any finite connected spatial subgraph $C=(S,E_C)$ with $0,x\in S$, let $\tilde C\subset\R^d$ be the union of $S$ and the closed unit segments of edges in $E_C$. Call $v\in S$ a \emph{$Y$-cone-point} of $C$ if $\tilde C\setminus\{v\}\subset(v-Y)\cup(v+Y)$, and a \emph{$Y$-decomposition point} of $(C;0,x)$ if in addition $0\in\{v\}\cup(v-Y)$ and $x\in\{v\}\cup(v+Y)$. Let $\mathcal N_Y(C;0,x)$ be the number of $Y$-decomposition points of $(C;0,x)$. Because $v-Y$ and $v+Y$ are disjoint open sets, any $Y$-cone-point $v$ splits $C$ at $v$ into two edge-disjoint connected subgraphs $C^-(v)\subset\{v\}\cup(v-Y)$ and $C^+(v)\subset\{v\}\cup(v+Y)$, and any two distinct $Y$-decomposition points are strictly ordered by $\xi_0\cdot v$.
+
+At $u_0$, every interior block $\gamma_i$ in the support of $p_0$ is a nonempty concatenation of nontrivial irreducible diamonds (by the construction in \cite[Sections~6.2--6.3]{OttField} and \cite[eq.~(32)]{OV18}), so its displacement is nonzero and belongs to $Y_0$. Consequently, every concatenation $\gamma=\gamma_L\circ\gamma_1\circ\cdots\circ\gamma_M\circ\gamma_R$ appearing in \cite[Theorem~2.2]{OttField} has $\mathcal N_Y(\gamma;0,x)\ge M+1$ (the $M+1$ junction vertices between $\gamma_L,\gamma_1,\dots,\gamma_M,\gamma_R$ are distinct $Y_0$-decomposition points, hence $Y$-decomposition points as $Y_0\subset Y$). Applying \cite[Theorem~2.2]{OttField} with $f(C)=\mathbf1\{\mathcal N_Y(C;0,x)<\eta_0|x|\}$ for $x\in\Z^d\setminus\{0\}$ dual to some $t\in V_0$, the concatenated sum restricts to $M<\eta_0|x|$. Setting $\nu_1:=\nu_0/2$ and using $1\le e^{-\nu_1|x|}e^{\nu_1|D(\gamma_L)|}e^{\nu_1|D(\gamma_R)|}\prod_{i=1}^M e^{\nu_1|D(\gamma_i)|}$ together with the exponential tails \cite[eq.~(7)]{OttField}, the concatenated sum is bounded by $C_1e^{-\nu_1|x|}K_1^{\eta_0|x|}$ for finite constants $C_1,K_1\ge2$ depending only on $u_0,\xi_0$. Choosing $\eta_0>0$ so small that $\eta_0\log K_1\le\nu_1/2$ gives
+\[
+ h_0^2\,e^{\xi_0\cdot x}\sum_C w_{u_0}(C;x)\mathbf1\{\mathcal N_Y(C;0,x)<\eta_0|x|\}\le e^{-c_0|x|}+C_1e^{-(\nu_1/2)|x|}
+\]
+for every $x\in\Z^d\setminus\{0\}$ dual to $V_0$. For the remaining directions, by \cite[Theorem~1.3]{OttField} the norm $\tau_{u_0}$ is differentiable on $\R^d\setminus\{0\}$, so each $s\in S^{d-1}$ has a unique supporting point $\nabla\tau_{u_0}(s)\in\partial W_{u_0}$. The set $\Sigma_{V_0}=\{s\in S^{d-1}:\nabla\tau_{u_0}(s)\in V_0\}$ is open in $S^{d-1}$, and on the compact complement $S^{d-1}\setminus\Sigma_{V_0}$ we have $\nabla\tau_{u_0}(s)\ne\xi_0$, hence $\tau_{u_0}(s)-\xi_0\cdot s\ge\eta_{\rm sur}>0$. Using $G_{u_0}(x)\le e^{-\tau_{u_0}(x)}$ from \eqref{oz:basic} for $x/|x|\notin\Sigma_{V_0}$ and combining both regimes yields constants $C_2,c_2>0$ such that
+\[
+ e^{\xi_0\cdot x}\sum_C w_{u_0}(C;x)\mathbf1\{\mathcal N_Y(C;0,x)<\eta_0|x|\}\le C_2e^{-c_2|x|}\qquad\text{for all }x\in\Z^d\setminus\{0\}.
+\]
+Now fix $B_1>0$ so large that $a_0B_1-(|\xi_0|+1)\ge c_2$, and choose a compact neighborhood $I\subset Q$ of $u_0$ so small that for all $u\in I$, $\lambda_u\ge\frac12$, $|t_u|\le|\xi_0|+1$, and $LB_1|u-u_0|+|t_u-\xi_0|\le c_2/2$. Splitting the cluster sum at $|V(C)|\le B_1|x|$ and applying \eqref{oz:tail} and \eqref{oz:A} gives, for all $u\in I$ and all $x\in\Z^d\setminus\{0\}$,
+\begin{equation}\label{oz:B}
+ e^{t_u\cdot x}\sum_C w_u(C;x)\mathbf1\{\mathcal N_Y(C;0,x)<\eta_0|x|\}
+ \le C_2e^{-(c_2/2)|x|}+e^{-c_2|x|}\le C_3e^{-c_3|x|},
+\end{equation}
+with $c_3:=c_2/2$ and $C_3:=C_2+1$.
+
+\emph{2. Fixed-cone kernel, uniform forgetting, and bounded history ratios.}
+Define three fixed alphabets of finite connected spatial subgraphs:
+\begin{itemize}
+\item $\mathcal B_L^{\rm irr}$: subgraphs $b_L$ containing $0$ and a marked vertex $D(b_L)\in V(b_L)$ such that $\tilde b_L\setminus\{D(b_L)\}\subset D(b_L)-Y$ and $b_L$ has no $Y$-cone-point $w\in V(b_L)\setminus\{D(b_L)\}$ with $0\in\{w\}\cup(w-Y)$ (including the singleton $\emptyset_L=(\{0\},\emptyset)$ with $D(\emptyset_L)=0$);
+\item $\mathcal A^{\rm irr}$: subgraphs $\gamma$ containing $0$ and $D(\gamma)\in Y\cap\Z^d$ such that $\tilde\gamma\setminus\{0\}\subset Y$, $\tilde\gamma\setminus\{D(\gamma)\}\subset D(\gamma)-Y$, and $\gamma$ has no $Y$-cone-point in $V(\gamma)\setminus\{0,D(\gamma)\}$;
+\item $\mathcal B_R^{\rm irr}$: subgraphs $b_R$ containing $0$ and a marked vertex $D(b_R)\in V(b_R)$ such that $\tilde b_R\setminus\{0\}\subset Y$ and $b_R$ has no $Y$-cone-point $w\in V(b_R)\setminus\{0\}$ with $D(b_R)\in\{w\}\cup(w+Y)$ (including the singleton $\emptyset_R=(\{0\},\emptyset)$ with $D(\emptyset_R)=0$).
+\end{itemize}
+By additivity of $Y$, cutting a cluster $C$ at all its $Y$-decomposition points $v_0,\dots,v_n$ ($n\ge0$) gives a bijection between clusters $(C;0,x)$ with $\mathcal N_Y(C;0,x)=n+1\ge1$ and tuples $w=(b_L,x_1,\dots,x_n,b_R)\in\mathcal B_L^{\rm irr}\times(\mathcal A^{\rm irr})^n\times\mathcal B_R^{\rm irr}$ with $D(b_L)+\sum_{k=1}^n D(x_k)+D(b_R)=x$ (concatenated as $C=b_L\circ x_1\circ\cdots\circ x_n\circ b_R$). At each decomposition vertex $v_k$, the handshaking lemma on $C^-(v_k)$ fixes the parity of both currents uniquely: $\partial(n|_{\text{piece}})=\emptyset$ on every piece, while $\partial(m|_{b_L})=\{0\}\triangle\{v_0\}$, $\partial(m|_{x_k})=\{0,D(x_k)\}$, and $\partial(m|_{b_R})=\{0\}\triangle\{x-v_n\}$ (shifted to $0$). Consequently $a_u(C;x)$ factors exactly over the pieces as $a_u^L(b_L)\big(\prod_{k=1}^n a_u(x_k)\big)a_u^R(b_R)$ (with $a_u^L(\emptyset_L)=a_u^R(\emptyset_R)=1$).
+
+Telescoping $q_u(V(C))$ along the nested vertex sets $S_k:=V(b_L\circ x_1\circ\cdots\circ x_k)$ ($S_0=V(b_L)$), define the initial weight and transition kernel (for a history $b=b_L\circ x_1^k$ with vertex set $S$ and endpoint $v_k=D(b)$, and a next piece $s\in\mathcal A^{\rm irr}\cup\mathcal B_R^{\rm irr}$):
+\[
+ \Phi_u(b_L):=e^{t_u\cdot D(b_L)}a_u^L(b_L)q_u(V(b_L)),\qquad
+ \Phi_u(s\mid b):=e^{t_u\cdot D(s)}a_u(s)\frac{q_u(S\cup(v_k+V(s)))}{q_u(S)}
+\]
+(writing $a_u(s)=a_u^R(s)$ when $s\in\mathcal B_R^{\rm irr}$). Then for every $w=(b_L,x_1,\dots,x_n,b_R)$ concatenating to $C$ with displacement $x$,
+\begin{equation}\label{oz:psi}
+ \Psi_{n,u}(w):=\Phi_u(b_L)\Big(\prod_{k=1}^n\Phi_u(x_k\mid b_L\circ x_1^{k-1})\Big)\Phi_u(b_R\mid b_L\circ x_1^n)=e^{t_u\cdot x}\,w_u(C;x).
+\end{equation}
+Notice that for the singleton boundaries, $\Phi_u(\emptyset_L)=q_u(\{0\})$ and $\Phi_u(\emptyset_R\mid b)\equiv1$ for every history $b$.
+
+We prove two uniform comparison bounds for $\Phi_u(s\mid b)$. By translation invariance of $q_u$ (Lemma~\ref{oz:comp}(i)), shift the junction vertex $v_k$ to $0$, so the past vertex set satisfies $S\subset\{0\}\cup(-Y)$ and the new vertices $T:=V(s)\setminus\{0\}$ lie in $Y$ (if $T=\emptyset$, i.e.\ $s=\emptyset_R$, all ratios equal $1$). For any finite box $\Lambda\supset S\cup T$ and any disjoint finite sets $U,V\subset\Lambda$, the spin representation \eqref{oz:qspin} gives
+\begin{equation}\label{oz:del}
+ \exp\big(-2(2d\beta_++h_+)|V|\big)\le\frac{q_{\Lambda,u}(U\cup V)}{q_{\Lambda,u}(U)}
+ =\Big(P^\emptyset_{(\Lambda\setminus U)_g,u}\big(n_e=0\ \forall e\in\operatorname{Inc}_{(\Lambda\setminus U)_g}(V)\big)\Big)^2\le1,
+\end{equation}
+because deleting all edges incident to $V$ changes the Ising Boltzmann exponent by at most $(2d\beta_++h_+)|V|$ and frees the $|V|$ spins in $V$. In particular, $q_u(\{0\})\ge q_0:=\exp(-2(2d\beta_++h_+))>0$ on $Q$.
+
+\emph{Uniform exponential forgetting \textup{(H2)}.} Suppose two histories $b^{(1)},b^{(2)}$ share a common suffix $x_1,\dots,x_n\in\mathcal A^{\rm irr}$ ($n\ge1$) ending at $0$. Let $S_{\rm suf}\subset\{0\}\cup(-Y)$ be the vertex set of this suffix, $v_{\rm st}=-\sum_{j=1}^n D(x_j)$ its starting vertex, and $P_1,P_2\subset v_{\rm st}-Y$ the remaining vertex sets of the earlier pasts (so $S^{(i)}=S_{\rm suf}\sqcup P_i$). Each $D(x_j)\in Y\cap\Z^d$ has $|D(x_j)|\ge1$, so $\xi_0\cdot D(x_j)>\kappa c_Q$, whence $-\xi_0\cdot v_{\rm st}>\kappa c_Q n$. Writing any $z\in P_i$ as $z=v_{\rm st}-w$ with $w\in Y$, every $y\in T\subset Y$ satisfies
+\[
+ |\xi_0|\,|y-z|_1\ge\xi_0\cdot(y-z)=\xi_0\cdot y+\xi_0\cdot w-\xi_0\cdot v_{\rm st}>\kappa c_Q\big(n+|y|+|w|\big),
+\]
+so $|y-z|_1>c_4(n+|y|+|w|)$ with $c_4:=\kappa c_Q/|\xi_0|>0$. Set $C_5:=C_{\rm int}\big(\sum_{w\in\Z^d}e^{-ac_4|w|}\big)^2<\infty$. Whenever $c_4 n\ge2$, we have $d_{\Z^d}(P_i,T)>1$; on the deleted graph $G:=\Lambda\setminus S_{\rm suf}$ (where $q_{\Lambda,u}(S^{(i)}\cup T)/q_{\Lambda,u}(S^{(i)})=q_{G,u}(P_i\cup T)/q_{G,u}(P_i)$), applying \eqref{oz:fac} gives
+\[
+ \left|\log\frac{q_{G,u}(P_i\cup T)}{q_{G,u}(P_i)\,q_{G,u}(T)}\right|
+ \le C_{\rm int}\,e^{-ac_4 n}\sum_{w\in\Z^d}e^{-ac_4|w|}\sum_{y\in\Z^d}e^{-ac_4|y|}
+ =C_5\,e^{-ac_4 n}
+\]
+for $i=1,2$. Comparing $i=1,2$ (which cancels $q_{G,u}(T)$) and letting $\Lambda\uparrow\Z^d$ yields
+\[
+ \left|\log\frac{\Phi_u(s\mid b^{(2)})}{\Phi_u(s\mid b^{(1)})}\right|\le 2C_5\,e^{-ac_4 n}.
+\]
+Setting $c_{\rm H2}:=ac_4/2$ and choosing $L_0\in\N$ so large that $c_4 L_0\ge2$, $2C_5e^{-ac_4 L_0}\le\frac12$, and $4C_5e^{-(ac_4/2)L_0}\le1$ (using $|1-e^t|\le2|t|$ for $|t|\le\frac12$), we obtain for all $u\in Q$, all $n\ge L_0$, all $s\in\mathcal A^{\rm irr}\cup\mathcal B_R^{\rm irr}$, and all $b^{(1)},b^{(2)}$ sharing a suffix of length $n$,
+\begin{equation}\label{oz:H2}
+ \left|1-\frac{\Phi_u(s\mid b^{(2)})}{\Phi_u(s\mid b^{(1)})}\right|\le e^{-c_{\rm H2}n}.
+\end{equation}
+
+\emph{Uniform bounded ratio for arbitrary histories.} Put $M_0:=2|\xi_0|>0$. Split $S\setminus\{0\}\subset-Y$ into $S_{\rm near}:=\{z\in S\setminus\{0\}:-\xi_0\cdot z\le M_0\}$ and $S_{\rm far}:=(S\setminus\{0\})\setminus S_{\rm near}$, and set $S_{\rm core}:=\{0\}\cup S_{\rm near}$. Every $z\in S_{\rm near}$ satisfies $\kappa c_Q|z|\le-\xi_0\cdot z\le M_0$, so $|S_{\rm near}|\le N_0:=(2\lfloor M_0/(\kappa c_Q)\rfloor+1)^d$, independent of $S,T,u$. Meanwhile, every $z\in S_{\rm far}\subset-Y$ and $y\in T\subset Y$ satisfy both $|\xi_0|\,|y-z|_1\ge\xi_0\cdot(y-z)>M_0=2|\xi_0|$ (so $d_{\Z^d}(S_{\rm far},T)>1$) and $|y-z|_1>c_4(|y|+|z|)$. Applying \eqref{oz:fac} on $G=\Lambda\setminus S_{\rm core}$ removes $S_{\rm far}$ at cost at most $\exp(\pm K_2)$ where $K_2:=C_5$. Writing
+\[
+ \frac{q_{\Lambda,u}(S_{\rm core}\cup T)/q_{\Lambda,u}(S_{\rm core})}{q_{\Lambda,u}(\{0\}\cup T)/q_{\Lambda,u}(\{0\})}
+ =\frac{q_{\Lambda,u}(\{0\}\cup T\cup S_{\rm near})/q_{\Lambda,u}(\{0\}\cup T)}{q_{\Lambda,u}(\{0\}\cup S_{\rm near})/q_{\Lambda,u}(\{0\})}
+\]
+and applying \eqref{oz:del} with $V=S_{\rm near}$ to numerator and denominator bounds this ratio within $\exp(\pm 2(2d\beta_++h_+)N_0)$. Letting $\Lambda\uparrow\Z^d$ gives $b_0:=\exp(-K_2-2(2d\beta_++h_+)N_0)\in(0,1)$ such that, for all $u\in Q$, all histories $b$, and all $s\in\mathcal A^{\rm irr}\cup\mathcal B_R^{\rm irr}$,
+\begin{equation}\label{oz:ratio}
+ b_0\,\Phi_u(s\mid\emptyset_L)\le\Phi_u(s\mid b)\le b_0^{-1}\,\Phi_u(s\mid\emptyset_L),\qquad
+ \inf_{b'}\Phi_u(s\mid b')\ge b_0^2\,\Phi_u(s\mid b).
+\end{equation}
+
+\emph{3. Word-by-word memory percolation, renewal factorization, and exponential tails.}
+Set $\mathcal S:=\bigcup_{m\ge0}(\mathcal A^{\rm irr})^m$ and $\mathcal S_+:=\bigcup_{m\ge1}(\mathcal A^{\rm irr})^m$. Following \cite[eqs.~(31)--(32)]{OV18}, for each $u\in I$, $s\in\mathcal A^{\rm irr}\cup\mathcal B_R^{\rm irr}$, and history $b_L\circ x_1^n$ ($n\ge0$), define the nondecreasing memory thresholds $a_{0,u}(s\mid *):=\inf_{l}\Phi_u(s\mid l)$, $a_{k,u}(s\mid x_{n-k+1}^n):=\inf_{l}\Phi_u(s\mid l\circ x_{n-k+1}^n)$ ($1\le k\le n$, with both infima taken over $l\in\mathcal B_L^{\rm irr}\times\mathcal S$), $a_{n+1,u}(s\mid b_L\circ x_1^n):=\Phi_u(s\mid b_L\circ x_1^n)$, and nonnegative differences $\Delta_{0,u}:=a_{0,u}$, $\Delta_{k,u}:=a_{k,u}-a_{k-1,u}$ ($1\le k\le n+1$). Expanding each factor $\Phi_u(x_k\mid b_L\circ x_1^{k-1})=\sum_{r=0}^k\Delta_{r,u}(x_k\mid b_L\circ x_1^{k-1})$ (writing $x_{n+1}:=b_R$) in \eqref{oz:psi} gives
+\[
+ \Psi_{n,u}(w)=\Phi_u(b_L)\sum_{\mathbf I\in\mathcal I_n}\prod_{k=1}^{n+1}\Delta_{I_k,u}(x_k\mid b_L\circ x_1^{k-1}),\qquad
+ \mathcal I_n:=\{\mathbf I=(I_1,\dots,I_{n+1}):0\le I_k\le k\}.
+\]
+Dividing by $\Psi_{n,u}(w)>0$ defines a probability measure $\Pp_{w,u}$ on $\mathcal I_n$ under which the memory variables $I_1,\dots,I_{n+1}$ are \emph{mutually independent}. By \eqref{oz:ratio} and \eqref{oz:H2}, for every $k\in\{1,\dots,n+1\}$ and every word $w$,
+\[
+ \Pp_{w,u}(I_k=0)=\frac{a_{0,u}(x_k\mid *)}{\Phi_u(x_k\mid b_L\circ x_1^{k-1})}\ge b_0^2,\qquad
+ \Pp_{w,u}(I_k>l)\le e^{-c_{\rm H2}l}\quad(l\ge L_0).
+\]
+
+Recall from \cite[Section~C.2]{OV18} that an edge $(m,m+1)$ ($0\le m\le n$) is a \emph{cut} of $\mathbf I\in\mathcal I_n$ if $k-I_k\ge m+1$ for all $k\in\{m+1,\dots,n+1\}$. For any $1\le i\le j\le n+1$, let $X_{[i,j]}:=\max(\{0\}\cup\{i-k+I_k:i\le k\le j\})$. By independence of $\{I_k\}_{k=i}^j$,
+\[
+ \Pp_{w,u}(X_{[i,j]}=0)=\prod_{k=i}^j\Pp_{w,u}(I_k\le k-i)\ge(b_0^2)^{L_0}\prod_{r=L_0}^\infty(1-e^{-c_{\rm H2}r})=:\varepsilon_{\rm cut}>0,
+\]
+and for every $l\ge L_0$, $\Pp_{w,u}(X_{[i,j]}>l)\le\sum_{r=l}^\infty e^{-c_{\rm H2}r}=e^{-c_{\rm H2}l}/(1-e^{-c_{\rm H2}})$. Hence $\E_{w,u}[e^{(c_{\rm H2}/2)X_{[i,j]}}]\le C_7<\infty$ uniformly in $i,j,w,u$. For any $0\le p<q\le n+1$ of length $\ell:=q-p\ge1$, let $D_{[p,q]}$ be the event that no edge among $(p,p+1),\dots,(q-1,q)$ is a cut (for $p=q$ the event of no cut in $[p,q]$ is the whole sample space). Explore leftward as in \cite[Claim~C.3]{OV18}: set $U_1:=X_{[q,n+1]}$, $\Sigma_r:=U_1+\cdots+U_r$ ($\Sigma_0:=0$), and inductively $U_r:=X_{[q-\Sigma_{r-1},\,q-\Sigma_{r-2}-1]}$ while $U_1,\dots,U_{r-1}\ge1$ and $q-\Sigma_{r-1}>p$ (and $U_r:=0$ once stopped). The explored index intervals are pairwise disjoint: conditional on $U_1,\dots,U_{r-1}$ (which depend only on $\{I_k:k\ge q-\Sigma_{r-2}\}$), either exploration has stopped ($U_r=0$) or the next interval $[q-\Sigma_{r-1},\,q-\Sigma_{r-2}-1]$ is determined and consists entirely of unexposed indices whose conditional law is their original product law. In either case $\Pp_{w,u}(U_r\ge1\mid U_1,\dots,U_{r-1})\le1-\varepsilon_{\rm cut}$ and $\E_{w,u}[e^{(c_{\rm H2}/2)U_r}\mid U_1,\dots,U_{r-1}]\le C_7$. If $U_r=0$ while $q-\Sigma_{r-1}>p$, then $(q-\Sigma_{r-1}-1,q-\Sigma_{r-1})$ is a cut in $[p,q]$. Thus on $D_{[p,q]}$, letting $T_*:=\min\{r\ge1:\Sigma_r\ge\ell\text{ or }U_r=0\}$, we must have $U_1,\dots,U_{T_*}\ge1$ and $\Sigma_{T_*}\ge\ell$. Fixing $\alpha_0\in(0,1)$ with $C_7^{\alpha_0}\le e^{c_{\rm H2}/4}$ and setting $k_0:=\lfloor\alpha_0\ell\rfloor$, for $k_0\ge1$ we obtain
+\begin{equation}\label{oz:nocut}
+ \Pp_{w,u}(D_{[p,q]})\le\Pp_{w,u}(U_1\ge1,\dots,U_{k_0}\ge1)+\Pp_{w,u}(\Sigma_{k_0}\ge\ell)
+ \le(1-\varepsilon_{\rm cut})^{k_0}+e^{-(c_{\rm H2}/2)\ell}C_7^{k_0}\le C_8e^{-c_8\ell}
+\end{equation}
+uniformly in $p,q,w,u$ (and adjusting $C_8$ covers $k_0=0$ as well).
+
+Define the nonnegative measures $\rho_{L,u}$ (on $\mathcal B_L^{\rm irr}\times\mathcal S$), $\rho_{R,u}$ (on $\mathcal S\times\mathcal B_R^{\rm irr}$), and $p_u$ (on $\mathcal S_+$) by \cite[eq.~(32)]{OV18}:
+\begin{align*}
+ \rho_{L,u}(b_L\circ x_1^{l-1})&:=\Phi_u(b_L)\sum_{\mathbf I\sim(l)}\prod_{i=1}^{l-1}\Delta_{I_i,u}(x_i\mid b_L\circ x_1^{i-1})\qquad(l\ge1),\\
+ \rho_{R,u}(x_1^{r-1}\circ b_R)&:=\sum_{\mathbf I\sim(1,r)}\Delta_{I_r,u}(b_R\mid x_1^{r-1})\prod_{i=1}^{r-1}\Delta_{I_i,u}(x_i\mid x_1^{i-1})\qquad(r\ge1),\\
+ p_u(x_1^m)&:=\sum_{\mathbf I\sim(1,m)}\prod_{i=1}^m\Delta_{I_i,u}(x_i\mid x_1^{i-1})\qquad(m\ge1),
+\end{align*}
+where $\mathbf I\sim(l)$ denotes tuples $(I_1,\dots,I_{l-1})$ with $0\le I_i\le i$ having no cut among $(0,1),\dots,(l-2,l-1)$ (the empty product $1$ when $l=1$), and $\mathbf I\sim(1,m)$ (resp.\ $\mathbf I\sim(1,r)$) denotes tuples $(I_1,\dots,I_m)$ with $0\le I_i\le i-1$ having no cut among $(1,2),\dots,(m-1,m)$ (resp.\ with $r$ in place of $m$). Denote their push-forwards by the total displacement $D$ to $\Z^d$ by the same symbols. Factoring every $(w,\mathbf I)$ that has at least one cut ($M+1\ge1$ cuts, separating the left boundary block, $M\ge0$ interior blocks, and the right boundary block) gives, for every $x\in\Z^d$,
+\[
+ e^{t_u\cdot x}\,G_u(x)=\sum_{M\ge0}\big(\rho_{L,u}*\rho_{R,u}*p_u^{*M}\big)(x)+E_u(x),
+\]
+where $E_u(x)\ge0$ is the total tilted weight of clusters $(C;0,x)$ that either have $\mathcal N_Y(C;0,x)=0$ or have $n+1=\mathcal N_Y(C;0,x)\ge1$ and no cut in $[0,n+1]$. At $x=0$, $0\le E_u(0)\le G_u(0)\le1$. For $x\in\Z^d\setminus\{0\}$, splitting into $n+1<\eta_0|x|$ (bounded by $C_3e^{-c_3|x|}$ via \eqref{oz:B}) and $n+1\ge\eta_0|x|$ (where \eqref{oz:nocut} gives $\Pp_{w,u}(D_{[0,n+1]})\le C_8e^{-c_8\eta_0|x|}$, summed against $\sum_C e^{t_u\cdot x}w_u(C;x)=e^{t_u\cdot x}G_u(x)\le1$ by \eqref{oz:basic}) yields $0\le E_u(x)\le C_9e^{-c_9|x|}$, proving \eqref{oz:fact}.
+
+The displacement tails \eqref{oz:tails} follow by the same split after embedding into complete clusters using the singleton boundaries $\emptyset_L,\emptyset_R$. Because $\Phi_u(\emptyset_R\mid l)\equiv1$, we have $\Delta_{0,u}(\emptyset_R\mid *)=1$ and $I_{n+1}=0$ deterministically whenever $b_R=\emptyset_R$. Since distinct embedded words produce distinct clusters, their weights $\Psi_{m,u}(w)$ sum over a given displacement $y$ to at most $e^{t_u\cdot y}G_u(y)\le1$; moreover, for $|y|>2/\eta_0$, the condition $m+1\ge\eta_0|y|$ implies $m\ge2$ and hence $m-1\ge\frac13(m+1)\ge\frac13\eta_0|y|$. Thus:
+\begin{itemize}
+\item For $p_u$: embedding $x_1^m$ into $w=(\emptyset_L,x_1^m,\emptyset_R)$ (with $\mathcal N_Y=m+1$) gives $q_u(\{0\})p_u(x_1^m)=\Psi_{m,u}(w)\Pp_{w,u}((0,1)\in\operatorname{Cuts},\text{ no cut in }[1,m])$. For $|y|>2/\eta_0$, summing over all $m\ge1$ and $x_1^m$ with $D(x_1^m)=y$ and splitting at $m+1<\eta_0|y|$ (using \eqref{oz:B}) versus $m+1\ge\eta_0|y|$ (using \eqref{oz:nocut} on $[1,m]$) bounds $q_u(\{0\})p_u(y)$, and dividing by $q_u(\{0\})\ge q_0$ gives $p_u(y)\le C_*e^{-\nu_*|y|}$.
+\item For $\rho_{L,u}$: embedding $b_L\circ x_1^{l-1}$ into $w=(b_L,x_1^{l-1},\emptyset_R)$ ($\mathcal N_Y=l$) gives $\rho_{L,u}(b_L\circ x_1^{l-1})=\Psi_{l-1,u}(w)\Pp_{w,u}(\text{no cut in }[0,l-1])$, and the same split at $l<\eta_0|y|$ versus $l\ge\eta_0|y|$ gives $\rho_{L,u}(y)\le C_*e^{-\nu_*|y|}$.
+\item For $\rho_{R,u}$: embedding $x_1^{r-1}\circ b_R$ into $w=(\emptyset_L,x_1^{r-1},b_R)$ ($\mathcal N_Y=r$) gives $q_u(\{0\})\rho_{R,u}(x_1^{r-1}\circ b_R)=\Psi_{r-1,u}(w)\Pp_{w,u}((0,1)\in\operatorname{Cuts},\text{ no cut in }[1,r])$, and the same split at $r<\eta_0|y|$ versus $r\ge\eta_0|y|$ gives $\rho_{R,u}(y)\le C_*e^{-\nu_*|y|}$.
+\end{itemize}
+For small displacements $|y|\le2/\eta_0$ (including $y=0$), the embedding inequalities give $\rho_{L,u}(y)\le1$ and $p_u(y)\vee\rho_{R,u}(y)\le q_0^{-1}$; increasing $C_*$ by a fixed factor covers all $|y|\le2/\eta_0$. This proves \eqref{oz:tails}.
+
+\emph{4. Normalization $p_u(\Z^d)=1$, directedness, and uniform positive covariance.}
+From the singletons we have $\rho_{L,u}(\Z^d)\ge\rho_{L,u}(\emptyset_L)=q_u(\{0\})\ge q_0>0$ and $\rho_{R,u}(\Z^d)\ge\rho_{R,u}(\emptyset_R)=\Delta_{0,u}(\emptyset_R\mid *)=1$. Define $\tilde H_u(\zeta):=\sum_y e^{\zeta\cdot y}p_u(y)$, $\tilde A_u(\zeta):=\sum_y e^{\zeta\cdot y}(\rho_{L,u}*\rho_{R,u})(y)$, and $\tilde E_u(\zeta):=\sum_x e^{\zeta\cdot x}E_u(x)$, all analytic on $\{|\zeta|<r_0\}$ with $r_0:=\frac12\min(\nu_*,c_*)>0$, and $\tilde A_u(0)\ge q_0>0$. If $\tilde H_u(0)<1$, then $\tilde H_u(\zeta)<1$ on a small real ball $|\zeta|<\varepsilon<r_0$; Tonelli's theorem and \eqref{oz:fact} then give $\sum_x G_u(x)e^{(t_u+\zeta)\cdot x}=\tilde A_u(\zeta)/(1-\tilde H_u(\zeta))+\tilde E_u(\zeta)<\infty$, which along rays $nx$ ($n\ge1$) forces $t_u+\zeta\in W_u$ on a whole ball about $t_u$, contradicting $t_u\in\partial W_u$. If $\tilde H_u(0)>1$, then $\tilde H_u(-\theta t_u)>1$ for a small $\theta\in(0,1)$; since $E_u\ge0$, Tonelli's theorem and \eqref{oz:fact} give $\hat G_u((1-\theta)t_u)\ge\sum_{M\ge0}\tilde A_u(-\theta t_u)\tilde H_u(-\theta t_u)^M=+\infty$, contradicting $(1-\theta)t_u\in\operatorname{int}(W_u)$. Therefore $p_u(\Z^d)=\tilde H_u(0)=1$ for every $u\in I$.
+
+Every $y\in\operatorname{supp}(p_u)$ is a nonempty sum of vectors in $Y\cap\Z^d$, hence lies in $Y\cap(\Z^d\setminus\{0\})$ and satisfies $|y|\ge1$ and $t_u\cdot y=\lambda_u(\xi_0\cdot y)\ge\frac12\kappa c_Q|y|\ge\frac12\kappa c_Q=:m_1>0$. Summing against $p_u$ gives $t_u\cdot\mu_u\ge m_1$, and since $|t_u|\le|\xi_0|+1$ on $I$, $|\mu_u|\ge m_1/(|\xi_0|+1)=:m_0>0$.
+
+Finally, to prove $\operatorname{Cov}(p_u)\succeq c_{\rm curv}I_d$, let $j_0\in\{1,\dots,d\}$ be the coordinate index of $e=\pm e_{j_0}$, set $J_+:=\{i:\xi_0\cdot e_i\ne0\}$ and $J_0:=\{1,\dots,d\}\setminus J_+$, and for each $i\in J_+$ let $f_i\in\{\pm e_i\}$ satisfy $\xi_0\cdot f_i>0$ (so $f_{j_0}=e$). We construct $d+1$ fixed pieces $\gamma_0,\dots,\gamma_d\in\mathcal A^{\rm irr}$ whose displacements $y_0,\dots,y_d$ affinely span $\R^d$:
+\begin{itemize}
+\item Take $\gamma_0$ to be the single edge $[0,e]$ (displacement $y_0=e$), and for each $i\in J_+\setminus\{j_0\}$ take the single edge $[0,f_i]$ (displacement $y_i=f_i\in Y$).
+\item For each $i\in J_0$, take the three-edge path $0-e-(e+e_i)-(2e+e_i)$ (displacement $y_i=2e+e_i$). Since $e,e+e_i,2e+e_i\in Y$ and $(2e+e_i)-e=e+e_i\in Y$, convexity of $Y$ gives diamond containment; neither intermediate vertex $e$ nor $e+e_i$ is a $Y$-cone-point because $\xi_0\cdot(\pm e_i)=0$, so $\pm e_i\notin Y\cup(-Y)$.
+\item For the $(d+1)$-st piece $\gamma_{j_0}:=\gamma_*$ (displacement $y_{j_0}:=y_*$): if $|J_+|\ge2$, pick $k\in J_+\setminus\{j_0\}$ and let $\gamma_*$ be the four-edge square with vertices $\{0,e,f_k,e+f_k\}$ ($y_*=e+f_k$). By convexity of $Y$, $\gamma_*$ is diamond-contained; since removing either $e$ or $f_k$ leaves the square connected, neither is a $Y$-cone-point. If instead $|J_+|=1$, pick $k\in J_0$ (as $d\ge2$) and let $\gamma_*$ be the three-edge tree with vertices $\{0,e,2e,e+e_k\}$ and edges $\{0,e\},\{e,2e\},\{e,e+e_k\}$ ($y_*=2e$). Since $e,2e,e\pm e_k\in Y$, convexity of $Y$ gives diamond containment, and neither $e$ nor $e+e_k$ is a $Y$-cone-point because $\xi_0\cdot(\pm e_k)=0$.
+\end{itemize}
+In both cases the $d$ difference vectors $\{y_r-y_0:1\le r\le d\}$ span $\R^d$: when $|J_+|\ge2$, they include $f_k$ (for $r=j_0$) and $f_k-e$ (for $r=k$), so their span contains $e=f_k-(f_k-e)$ and hence every $f_i$ ($i\in J_+$) and every $e_i$ ($i\in J_0$); when $|J_+|=1$, they are $e$ (for $r=j_0$) and $e+e_i$ ($i\in J_0$). Each $\gamma_r$ has at most $4$ vertices and $4$ edges. Putting odd current ($\bar m=1$) on a simple path from $0$ to $y_r$ in $\gamma_r$, positive even current ($\bar m=2$) on the remaining edges of $\gamma_r$, and $\bar n\equiv0$ gives $a_u(\gamma_r)\ge\min(1,\sinh\beta_-,\cosh\beta_--1)^4>0$. Since $e^{t_u\cdot y_r}>1$, applying \eqref{oz:del} and \eqref{oz:ratio} gives, by the definition of $p_u$ for single-letter blocks \cite[Lemma~C.3]{OV18},
+\[
+ p_u(y_r)\ge p_u((\gamma_r))=\inf_b\Phi_u(\gamma_r\mid b)\ge b_0\Phi_u(\gamma_r\mid\emptyset_L)\ge\varepsilon_*>0
+\]
+uniformly on $I$ for all $r=0,\dots,d$. Therefore, for every $v\in\R^d$,
+\[
+ v^\top\operatorname{Cov}(p_u)v=\frac12\sum_{y,z\in\Z^d}p_u(y)p_u(z)\big(v\cdot(y-z)\big)^2
+ \ge\varepsilon_*^2\sum_{r=1}^d\big(v\cdot(y_r-y_0)\big)^2\ge c_{\rm curv}|v|^2,
+\]
+where $c_{\rm curv}>0$ is $\varepsilon_*^2$ times the smallest eigenvalue of the fixed positive definite matrix $\sum_{r=1}^d(y_r-y_0)(y_r-y_0)^\top$.
+\end{proof}
+
+\subsection{Analytic continuation of \texorpdfstring{$1/\hat G_u$}{1/G\_u}}
+We now deduce the real-parameter input (R1)--(R2) used in Section~\ref{sec:cross}.
+\begin{proposition}\label{oz:main}
+Let $u_0=(\beta_0,h_0)$ with $\beta_0>0$ and $h_0\ne0$, and let $\xi_0\in\partial W_{u_0}$. Then there exist a real neighborhood $I$ of $u_0$, a connected open set $D\subset\C^d$ containing the segment from $0$ to $\xi_0$, and a constant $M<\infty$ such that properties \textup{(R1)} and \textup{(R2)} of Section~\ref{sec:cross} hold for every $u\in I$.
+\end{proposition}
+\begin{proof}
+By symmetry take $h_0>0$, and let $I,c_*,\nu_*,C_*,q_0,m_0,m_1,c_{\rm curv}$ and $\rho_{L,u},\rho_{R,u},p_u,E_u$ be given by Proposition~\ref{oz:renewal}. Set $r_1:=\frac12\min(\nu_*,c_*)>0$. For $|\zeta|<r_1$ define
+\[
+ \tilde H_u(\zeta)=\sum_{y\in\Z^d}e^{\zeta\cdot y}\,p_u(y),\qquad
+ \tilde A_u(\zeta)=\sum_{y\in\Z^d}e^{\zeta\cdot y}\,(\rho_{L,u}*\rho_{R,u})(y),\qquad
+ \tilde E_u(\zeta)=\sum_{x\in\Z^d}e^{\zeta\cdot x}\,E_u(x),
+\]
+and set $H_u(\xi)=\tilde H_u(\xi-t_u)$, $A_u(\xi)=\tilde A_u(\xi-t_u)$, $B_u(\xi)=\tilde E_u(\xi-t_u)$. Shrinking $I$ around $u_0$ so that $|t_u-\xi_0|<r_1/2$ for all $u\in I$, Proposition~\ref{oz:renewal} ensures that $H_u,A_u,B_u$ are analytic and uniformly bounded on the complex ball $B(\xi_0,r_1/2)$ for all $u\in I$, with $H_u(t_u)=1$, $A_u(t_u)\ge q_0>0$, $|\nabla H_u(t_u)|=|\mu_u|\ge m_0>0$, and
+\[
+ \nabla^2 H_u(t_u)=\nabla^2\tilde H_u(0)=\operatorname{Cov}(p_u)+\mu_u\mu_u^\top\succeq c_{\rm curv}\,I_d.
+\]
+
+\emph{1. Renewal identity and local boundary characterization.}
+Whenever $\xi\in B(\xi_0,r_1/2)$ satisfies $H_u(\operatorname{Re}\xi)<1$, Tonelli's theorem and \eqref{oz:fact} show that $\sum_{x\in\Z^d}G_u(x)|e^{\xi\cdot x}|<\infty$ and
+\begin{equation}\label{oz:decomp}
+ \hat G_u(\xi)=\frac{A_u(\xi)}{1-H_u(\xi)}+B_u(\xi).
+\end{equation}
+We verify that for every real $\xi\in B(\xi_0,r_1/2)\cap\R^d$,
+\[
+ \xi\in\operatorname{int}(W_u)\iff H_u(\xi)<1.
+\]
+Indeed, if $H_u(\xi)<1$, then $H_u(\zeta)<1$ on a small real ball about $\xi$ inside $B(\xi_0,r_1/2)$; for every $\zeta$ in this ball, \eqref{oz:decomp} gives $\sum_{x\in\Z^d}G_u(x)e^{\zeta\cdot x}<\infty$, which along rays $nx$ ($n\ge1$) forces $\zeta\cdot x\le\tau_u(x)$ for all $x\in\Z^d$, so $\zeta\in W_u$ on that ball and hence $\xi\in\operatorname{int}(W_u)$. Conversely, if $\xi\in\operatorname{int}(W_u)\cap B(\xi_0,r_1/2)$ (or more generally if $\xi\in B(\xi_0,r_1/2)\cap\R^d$ satisfies $\sum_{x\in\Z^d}G_u(x)e^{\xi\cdot x}<\infty$), then since $E_u\ge0$, \eqref{oz:fact} and Tonelli's theorem give
+\[
+ A_u(\xi)\sum_{M\ge0}H_u(\xi)^M\le\sum_{x\in\Z^d}G_u(x)e^{\xi\cdot x}<\infty.
+\]
+Since every term in $A_u(\xi)$ is nonnegative and the $y=0$ term is at least $\rho_{L,u}(0)\rho_{R,u}(0)\ge q_0>0$, we have $A_u(\xi)>0$, which forces $H_u(\xi)<1$. In particular, for complex $\xi\in B(\xi_0,r_1/2)$, the series for $\hat G_u(\xi)$ converges absolutely if and only if $\operatorname{Re}\xi\in\operatorname{int}(W_u)$ (equivalently $H_u(\operatorname{Re}\xi)<1$), and \eqref{oz:decomp} holds on this entire set.
+
+\emph{2. Verification of \textup{(R2)} and local continuation of $1/\hat G_u$.}
+By Cauchy's estimates on $B(\xi_0,r_1/2)$, the first and second derivatives of $A_u,B_u,H_u$ are uniformly bounded on $B(\xi_0,r_1/4)$. Since $A_u(t_u)\ge q_0>0$, $H_u(t_u)=1$, and $|\nabla H_u(t_u)|=|\mu_u|\ge m_0>0$, choosing $r'\in(0,\min(r_1/4,|\xi_0|))$ small enough and shrinking $I$ so that $|t_u-\xi_0|<r'/2$ gives, for all $u\in I$ and all $\xi\in B(\xi_0,r')$,
+\[
+ \big|A_u(\xi)+B_u(\xi)(1-H_u(\xi))\big|\ge\frac{q_0}2>0,\qquad
+ |\nabla H_u(\xi)-\mu_u|\le\frac{m_0}2,
+\]
+so in particular $|\nabla H_u(\xi)|\ge m_0/2>0$ on $B(\xi_0,r')$, and for real $\xi\in B_\R(\xi_0,r'):=B(\xi_0,r')\cap\R^d$ the denominator $A_u(\xi)+B_u(\xi)(1-H_u(\xi))$ is real and at least $q_0/2$ by continuity from $t_u$. Therefore
+\[
+ F_u(\xi):=\frac{1-H_u(\xi)}{A_u(\xi)+B_u(\xi)(1-H_u(\xi))}
+\]
+is analytic and uniformly bounded on $B(\xi_0,r')$, coincides with $1/\hat G_u(\xi)$ whenever $\xi\in B(\xi_0,r')$ has $\operatorname{Re}\xi\in\operatorname{int}(W_u)$, and shows that $\hat G_u(\xi)\ne0$ there.
+
+On the single real ball $B_\R(\xi_0,r')$, step~1 gives $\xi\in\operatorname{int}(W_u)\iff H_u(\xi)<1\iff F_u(\xi)>0$. Because $\nabla H_u\ne0$ everywhere on $B_\R(\xi_0,r')$ and $W_u=\overline{\operatorname{int}(W_u)}$, the boundary $\partial W_u\cap B_\R(\xi_0,r')$ coincides precisely with $\{\xi\in B_\R(\xi_0,r'):H_u(\xi)=1\}=\{\xi\in B_\R(\xi_0,r'):F_u(\xi)=0\}$. At $u=u_0$ and $\xi=\xi_0$, we have $\partial_\xi F_{u_0}(\xi_0)=-\mu_{u_0}/A_{u_0}(\xi_0)\ne0$, and for any smooth curve $\gamma(t)$ in $\partial W_{u_0}\cap B_\R(\xi_0,r')$ with $\gamma(0)=\xi_0$ and tangent vector $\gamma'(0)=\eta\ne0$ (orthogonal to the unit outer normal $s_0=\mu_{u_0}/|\mu_{u_0}|$), differentiating $H_{u_0}(\gamma(t))=1$ twice gives
+\[
+ -s_0\cdot\gamma''(0)=\frac{\eta^\top\nabla^2 H_{u_0}(\xi_0)\eta}{|\mu_{u_0}|}\ge\frac{c_{\rm curv}}{|\mu_{u_0}|}|\eta|^2>0.
+\]
+Hence $\partial W_{u_0}$ has strictly positive curvature at $\xi_0$. This proves (R2).
+
+\emph{3. Extension along the segment $[0,\xi_0]$ and verification of \textup{(R1)}.}
+Since $r'<|\xi_0|$, the set $K_{\rm seg}=\{\lambda\xi_0:0\le\lambda\le1-\frac{r'}{2|\xi_0|}\}$ is a compact subset of $\operatorname{int}(W_{u_0})$. By Lemma~\ref{oz:cont}, shrinking $I$ if necessary, there is $\eta_1>0$ such that for all $u\in I$ and all $\xi\in\C^d$ with $\operatorname{dist}(\xi,K_{\rm seg})<\eta_1$ we have $\tau_u(x)-(\operatorname{Re}\xi)\cdot x\ge\eta_1|x|$ for all $x\in\Z^d$. Hence $\hat G_u$ and $\nabla_\xi\hat G_u$ are uniformly bounded on this tube by some $C_{\rm seg}<\infty$. For real $\xi\in K_{\rm seg}$, $G_u(x)\ge0$ by the FKG inequality and $G_u(0)\ge w_u((\{0\},\emptyset);0)=q_u(\{0\})\ge q_0>0$ uniformly on $I$, so $\hat G_u(\xi)\ge q_0$. Putting $\eta_2=\min(\eta_1,\frac{q_0}{2C_{\rm seg}},\frac{r'}2)$ gives $|\hat G_u(\xi)|\ge q_0/2$ on the convex open tube $T_{\eta_2}=\{\xi\in\C^d:\operatorname{dist}(\xi,K_{\rm seg})<\eta_2\}$ for every $u\in I$.
+
+Set $D=T_{\eta_2}\cup B(\xi_0,r')$. Then $D$ is open and connected and contains $[0,\xi_0]$. The intersection $T_{\eta_2}\cap B(\xi_0,r')$ is convex, hence connected, and contains $(1-\frac{r'}{2|\xi_0|})\xi_0\in\operatorname{int}(W_u)$, where $1/\hat G_u$ and $F_u$ agree on an open neighborhood. By the identity theorem they agree on all of $T_{\eta_2}\cap B(\xi_0,r')$, defining a single analytic function $F_u$ on $D$ bounded by
+\[
+ M:=\max\Big(\frac2{q_0},\;\frac2{q_0}\sup_{u\in I,\,\xi\in B(\xi_0,r')}|1-H_u(\xi)|\Big)<\infty.
+\]
+Moreover, by step~1 and the definition of $T_{\eta_2}$, the series for $\hat G_u(\xi)$ converges absolutely at $\xi\in D$ if and only if $\operatorname{Re}\xi\in\operatorname{int}(W_u)$, where $\hat G_u(\xi)\ne0$ and $F_u(\xi)=1/\hat G_u(\xi)$. This proves (R1).
+\end{proof}
+
+\begin{remark}[Zero field below $\beta_c$]\label{oz:zero}
+Along the zero-field slice $h=0$ with $\beta_0\in(0,\beta_c)$, complex-parameter analyticity and exponential decay of $G_u(x)$ follow from complete analyticity \cite{DobrushinShlosman87} (verified via \cite{DingSongSun,AizenmanBarskyFernandez}). A corresponding proof of \textup{(R1)--(R2)}, uniform for real $\beta$ near $\beta_0$, would give an alternative route to the zero-field theorem of \cite{dAlimonteGassmann} via Lemma~\ref{cr:cross} with $k=1$. While the random-cluster decomposition of \cite{CIV08} and the memory-percolation factorization of \cite[Appendix~C]{OV18} provide the fixed-parameter ingredients, we do not establish the requisite parameter-uniform estimates here.
+\end{remark}
+
+\section{From real to complex parameters}\label{sec:cross}
+For real $u\in\mathcal U=\{\beta>0,\ h\ne0\}$ and $\xi\in\C^d$ let
+\[
+ \hat G_u(\xi)=\sum_{x\in\Z^d}G_u(x)\,e^{\xi\cdot x},\qquad
+ W_u=\{\xi\in\R^d:\ \xi\cdot x\le\tau_u(x)\text{ for all }x\in\R^d\}.
+\]
+Here $\tau_u(x)=|x|\,\tau_u(x/|x|)$ for $x\ne0$ and $\tau_u(0)=0$. By \eqref{oz:equiv}, the polar body $W_u$ is convex and compact, contains $0$ in its interior, and satisfies
+\begin{equation}\label{cr:support}
+ \tau_u(s)=\max_{\xi\in W_u}\xi\cdot s\qquad(s\in S^{d-1}).
+\end{equation}
+The series for $\hat G_u(\xi)$ converges absolutely whenever $\operatorname{Re}\xi\in\operatorname{int}(W_u)$. By Proposition~\ref{oz:main}, for every $u_0\in\mathcal U$ and every $\xi_0\in\partial W_{u_0}$ there exist a real neighborhood $I\subset\mathcal U$ of $u_0$, a connected open set $D\subset\C^d$ containing the closed segment $[0,\xi_0]$, and a constant $M<\infty$ such that for \emph{every} $u\in I$:
+\begin{enumerate}
+\item[(R1)] at every $\xi\in D$ where the series for $\hat G_u(\xi)$ converges absolutely, we have $\hat G_u(\xi)\ne0$, and $1/\hat G_u$ admits an analytic continuation $F_u$ to $D$ satisfying $|F_u|\le M$;
+\item[(R2)] there is a single real open ball $B_{\R}(\xi_0,r')\subset D\cap\R^d$, independent of $u\in I$, on which for every $u\in I$,
+\[
+ F_u(\xi)>0\iff\xi\in\operatorname{int}(W_u),\qquad
+ F_u(\xi)=0\iff\xi\in\partial W_u;
+\]
+moreover, $\partial_\xi F_{u_0}(\xi_0)\ne0$ and $\partial W_{u_0}$ has strictly positive curvature at $\xi_0$.
+\end{enumerate}
+
+\subsection{A cross lemma}
+\begin{lemma}\label{cr:cross}
+Let $U\subset\C^k$ be an open ball about $u_0\in\R^k$ and $I=U\cap\R^k$. Let $D\subset\C^d$ be open and connected, and $D_0\subset D$ an open ball. Let $F$ be a function on $(U\times D_0)\cup(I\times D)$ with $|F|\le M$, analytic on $U\times D_0$, and for each $u\in I$ analytic in $\xi\in D$. Then for each $\xi_0\in D$ there exist open neighborhoods $U'\subset U$ of $u_0$ in $\C^k$ and $D'\subset D$ of $\xi_0$ in $\C^d$ and an analytic function on $U'\times D'$ that agrees with $F$ whenever $u\in U'\cap I$.
+\end{lemma}
+\begin{proof}
+Write $P(a,r)=\{\xi\in\C^d:|\xi_i-a_i|<r\text{ for all }i=1,\dots,d\}$ for the open polydisc of radius $r$ about $a\in\C^d$.
+
+\emph{One step.} Let $0<r<R$ and $a\in\C^d$, and suppose $F$ is analytic and bounded by $M_0$ on $U\times P(a,r)$, and for each $u\in I$ analytic and bounded by $M_0$ on $P(a,R)$. For $(u,\xi)\in U\times P(a,r)$ expand $F(u,\xi)=\sum_{n\in\N_0^d}c_n(u)(\xi-a)^n$, where $|n|=n_1+\dots+n_d$. By Cauchy's formula on polydiscs of radius $r'<r$ (and letting $r'\uparrow r$), each $c_n$ is analytic in $U$ and $|c_n(u)|\le M_0r^{-|n|}$ for $u\in U$. For $u\in I$, Cauchy's formula on $P(a,R)$ gives $|c_n(u)|\le M_0R^{-|n|}=M_0r^{-|n|}q$ with $q=(r/R)^{|n|}\le1$. Fix $\varepsilon\in(0,1)$. By Lemma~\ref{lee:two}, there is an open ball $U_\varepsilon\subset U$ about $u_0$, independent of $n$, on which
+\[
+ |c_n(u)|\le M_0\,r^{-|n|}(r/R)^{(1-\varepsilon)|n|}=M_0\,R_\varepsilon^{-|n|},\qquad R_\varepsilon:=R^{1-\varepsilon}r^\varepsilon .
+\]
+Hence the power series converges uniformly on compact subsets of $U_\varepsilon\times P(a,R_\varepsilon)$ to an analytic function $\tilde F$ there, bounded on any smaller polydisc $U_\varepsilon\times P(a,R')$ ($R'<R_\varepsilon$) by $M_0(1-R'/R_\varepsilon)^{-d}$. For each $u\in U_\varepsilon\cap I$, $\tilde F(u,\cdot)$ agrees with $F(u,\cdot)$ on $P(a,r)$, hence on $P(a,R_\varepsilon)$ by the identity theorem. Note that $R_\varepsilon\to R$ as $\varepsilon\to0$.
+
+\emph{A chain.} Connect the center $a_0$ of $D_0$ to $\xi_0$ by a continuous curve in $D$. Choose $\varrho>0$ such that $4\varrho$ is smaller than the distance, in the maximum norm on $\C^d$, from this curve to $\C^d\setminus D$. Pick points $a_0,a_1,\dots,a_m=\xi_0$ along the curve with $\max_i|(a_{j+1}-a_j)_i|<\varrho$ for $0\le j<m$. Choose $r_0\in(0,\varrho]$ such that $P(a_0,r_0)\subset D_0$. Applying the first step at $a=a_0$ with $r=r_0$, $R=4\varrho$, and $\varepsilon$ small enough that $R_\varepsilon>3.5\varrho$ extends $F$ to an analytic, uniformly bounded function on $U_1\times P(a_0,3\varrho)$ for a smaller open ball $U_1\subset U$ about $u_0$, agreeing with $F$ for real $u$. Because $P(a_1,\varrho)\subset P(a_0,3\varrho)$, we may replace $M_0$ by the maximum of $M$ and the new bound on $U_1\times P(a_1,\varrho)$ and apply the first step at $a=a_1$ with $r=\varrho$, $R=4\varrho$, and so on. After $m+1$ steps we obtain an open ball $U'\subset U$ about $u_0$ and an analytic extension to $U'\times P(\xi_0,3\varrho)$ that agrees with $F$ for $u\in U'\cap I$.
+\end{proof}
+This is a simple special case of the theorem of Siciak and Zahariuta on separately analytic functions \cite{Siciak69,Zahariuta76}; for $k=1$ and $d=1$ it is already classical.
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $u_0\in\mathcal U$ and $s_0\in S^{d-1}$. Since $W_{u_0}$ is compact, choose $\xi_0\in\partial W_{u_0}$ achieving $\xi_0\cdot s_0=\tau_{u_0}(s_0)$, and apply Proposition~\ref{oz:main} at $(u_0,\xi_0)$ to obtain $I$, $D$, $M$, and $F_u$ satisfying (R1)--(R2).
+
+\emph{1. Analyticity of $F$ near $(u_0,\xi_0)$.} Let $U\subset\C^2$ and $\nu>0$ be given by Proposition~\ref{lee:main}; shrinking $U$ around $u_0$, assume $U\cap\R^2\subset I$. For $|\operatorname{Re}\xi|\le\frac\nu2$ we have $|G_u(x)e^{\xi\cdot x}|\le Ce^{-\frac\nu2|x|}$, so the series $\hat G_u(\xi)=\sum_{x\in\Z^d}G_u(x)e^{\xi\cdot x}$ converges uniformly on $U\times\{|\operatorname{Re}\xi|\le\frac\nu2\}$ and defines an analytic function of $(u,\xi)$ there. At $u_0$, $G_{u_0}(x)\ge0$ for all $x\in\Z^d$ by the FKG inequality \cite{FKG} and $G_{u_0}(0)=1-\langle\sigma_0\rangle_{u_0}^2>0$, so $\hat G_{u_0}(0)>0$. Shrinking $U$ further and choosing an open ball $D_0\subset D\cap\{|\operatorname{Re}\xi|<\frac\nu2\}$ about $0$ such that $\operatorname{Re}\xi\in\operatorname{int}(W_u)$ for all $\xi\in D_0$ and $u\in U\cap\R^2$ (possible by Lemma~\ref{oz:cont}), we obtain $|\hat G_u(\xi)|\ge\frac12\hat G_{u_0}(0)>0$ on $U\times D_0$. Hence $F(u,\xi):=1/\hat G_u(\xi)$ is analytic and bounded on $U\times D_0$, and agrees with $F_u(\xi)$ on $(U\cap\R^2)\times D_0$. By (R1) and Lemma~\ref{cr:cross} (with $k=2$), there exist neighborhoods $U'\subset\C^2$ of $u_0$ and $D'\subset\C^d$ of $\xi_0$ and an analytic function $F(u,\xi)$ on $U'\times D'$ such that $F(u,\xi)=F_u(\xi)$ for all $u\in U'\cap\R^2$ and $\xi\in D'$.
+
+\emph{2. Solving for the support point.} Restrict to real $(u,\xi)\in(U'\cap\R^2)\times(D'\cap B_\R(\xi_0,r'))$, shrinking $D'$ if necessary so that $D'\cap\R^d\subset B_\R(\xi_0,r')$. By (R2), on $D'\cap\R^d$ we have $F(u,\xi)>0\iff\xi\in\operatorname{int}(W_u)$ and $F(u,\xi)=0\iff\xi\in\partial W_u$, with $\partial_\xi F(u_0,\xi_0)\ne0$. Thus $\partial_\xi F(u_0,\xi_0)$ points inward into $W_{u_0}$, while $s_0$ is the unit outer normal to $W_{u_0}$ at $\xi_0$; hence $\partial_\xi F(u_0,\xi_0)=-\lambda_0s_0$ for $\lambda_0=|\partial_\xi F(u_0,\xi_0)|>0$. Consider the system of $d+1$ real-analytic equations \textup{(}cf.\ \cite[Appendix~A.3]{dAlimonteGassmann}\textup{)}
+\begin{equation}\label{cr:lagrange}
+ F(u,\xi)=0,\qquad \partial_\xi F(u,\xi)+\lambda s=0
+\end{equation}
+for $(\xi,\lambda)\in\R^d\times\R$, parameterized by $(u,s)\in\R^2\times\R^d$. At $(u_0,s_0)$ it is solved by $(\xi_0,\lambda_0)$. Its Jacobian matrix with respect to $(\xi,\lambda)$ at $(u_0,s_0,\xi_0,\lambda_0)$ is
+\[
+ \begin{pmatrix}\partial_\xi F^\top & 0\\[2pt]\partial^2_\xi F & s_0\end{pmatrix}.
+\]
+Suppose this matrix annihilates $(\eta,\mu)\in\R^d\times\R$. The first row gives $\partial_\xi F(u_0,\xi_0)\cdot\eta=-\lambda_0(s_0\cdot\eta)=0$, so $\eta$ is tangent to $\partial W_{u_0}$ at $\xi_0$. The second row gives $\partial^2_\xi F(u_0,\xi_0)\eta+\mu s_0=0$; taking the inner product with $\eta$ yields $\eta\cdot\partial^2_\xi F(u_0,\xi_0)\eta=0$. For any smooth curve $\gamma(t)$ in $\partial W_{u_0}$ with $\gamma(0)=\xi_0$ and $\gamma'(0)=\eta$, differentiating $F(u_0,\gamma(t))=0$ twice gives
+\[
+ -\lambda_0^{-1}\,\eta\cdot\partial^2_\xi F(u_0,\xi_0)\eta=-s_0\cdot\gamma''(0),
+\]
+which is the second fundamental form of $\partial W_{u_0}$ at $\xi_0$ with respect to the inward normal $-s_0$, strictly positive by (R2) whenever $\eta\ne0$. Therefore $\eta=0$, and then $\mu s_0=0$ gives $\mu=0$. By the real-analytic implicit function theorem, there is a unique real-analytic solution $(\xi(u,s),\lambda(u,s))$ of \eqref{cr:lagrange} near $(\xi_0,\lambda_0)$ for $(u,s)$ in an open neighborhood of $(u_0,s_0)$ in $\R^2\times\R^d$, with $\lambda(u,s)>0$.
+
+\emph{3. The inverse correlation length.} For real $(u,s)$ near $(u_0,s_0)$ with $s\in S^{d-1}$, we have $\xi(u,s)\in\partial W_u$ by (R2), and the inward normal to $\partial W_u$ at $\xi(u,s)$ is $\partial_\xi F(u,\xi(u,s))=-\lambda(u,s)s$ with $\lambda(u,s)>0$. Hence $s$ is an outer normal to the convex set $W_u$ at $\xi(u,s)$, so every $\xi\in W_u$ satisfies $\xi\cdot s\le\xi(u,s)\cdot s$. By \eqref{cr:support}, $\tau_u(s)=\xi(u,s)\cdot s$, which is real analytic in $(u,s)$ near $(u_0,s_0)$.
+\end{proof}
+
+\subsection{Strict monotonicity}
+\begin{corollary}\label{cr:mono}
+Let $d\ge2$.
+\begin{enumerate}
+\item For every $\beta>0$ and every direction $s\in S^{d-1}$, the function $h\mapsto\tau_{\beta,h}(s)$ is strictly increasing on $(0,\infty)$ \textup{(}and strictly decreasing on $(-\infty,0)$\textup{)}.
+\item For every direction $s\in S^{d-1}$, the function $\beta\mapsto\tau_{\beta,0}(s)$ is strictly decreasing on $(0,\beta_c)$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(i) By the GHS inequality \cite{GHS}, in any finite volume $\Lambda\subset\Z^d$ with $h\ge0$ we have $\partial_h\langle\sigma_0;\sigma_x\rangle_{\Lambda,\beta,h}=\sum_{y\in\Lambda}\langle\sigma_0;\sigma_x;\sigma_y\rangle_{\Lambda,\beta,h}\le0$. Passing to the infinite-volume limit shows that $h\mapsto G_{\beta,h}(x)$ is nonincreasing on $(0,\infty)$ for each $x\in\Z^d$, so $h\mapsto\tau_{\beta,h}(x)=\lim_{n\to\infty}-\frac1n\log G_{\beta,h}(nx)$ is nondecreasing on $(0,\infty)$. By positive homogeneity and continuity in $x$, $h\mapsto\tau_{\beta,h}(s)$ is nondecreasing on $(0,\infty)$ for every $s\in S^{d-1}$. If it failed to be strictly increasing, it would be constant on some nondegenerate interval, hence constant on all of $(0,\infty)$ because it is real analytic there by Theorem~\ref{thm:main}. This contradicts the lower bound $\tau_{\beta,h}(s)\ge(\log\cosh h)|s|_1\to\infty$ as $h\to\infty$ from \eqref{oz:basic} \textup{(}\cite[Lemma~3.2]{OttField}\textup{)}. The statement for $h<0$ follows by spin-flip symmetry.
+
+(ii) For $h=0$ and $\beta\in(0,\beta_c)$, the infinite-volume Gibbs measure is unique with $\langle\sigma_0\rangle_{\beta,0}=0$, so \eqref{intro:tau} defines $\tau_{\beta,0}(s)=-\lim_{n\to\infty}\frac1n\log\langle\sigma_0\sigma_{\lfloor ns\rfloor}\rangle_{\beta,0}$. By Griffiths' second inequality \cite{Griffiths}, $\langle\sigma_0\sigma_x\rangle_{\beta,0}$ is nondecreasing in $\beta\in(0,\beta_c)$, so $\beta\mapsto\tau_{\beta,0}(s)$ is nonincreasing on $(0,\beta_c)$. By \cite[Corollary~1.4]{dAlimonteGassmann} \textup{(}with $q=2$ and $\beta_{\rm Potts}=2\beta$\textup{)}, $\beta\mapsto\tau_{\beta,0}(s)$ is real analytic on $(0,\beta_c)$. If it were not strictly decreasing, it would be constant on $(0,\beta_c)$. However, the high-temperature expansion gives $\langle\sigma_0\sigma_x\rangle_{\beta,0}\le\sum_{\gamma:0\to x}(\tanh\beta)^{|\gamma|}\le\sum_{m\ge|x|_1}(2d\tanh\beta)^m$ for $2d\tanh\beta<1$, whence $\tau_{\beta,0}(s)\ge\log\big((2d\tanh\beta)^{-1}\big)|s|_1\to\infty$ as $\beta\downarrow0$, a contradiction.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{AizenmanBarskyFernandez} M. Aizenman, D.~J. Barsky and R. Fern\'andez, \emph{The phase transition in a general class of Ising-type models is sharp}, J. Stat. Phys. \textbf{47} (1987), 343--374.
+\bibitem{Asano} T. Asano, \emph{Theorems on the partition functions of the Heisenberg ferromagnets}, J. Phys. Soc. Japan \textbf{29} (1970), 350--359.
+\bibitem{CIV03} M. Campanino, D. Ioffe and Y. Velenik, \emph{Ornstein--Zernike theory for finite range Ising models above $T_c$}, Probab. Theory Related Fields \textbf{125} (2003), 305--349.
+\bibitem{CIV08} M. Campanino, D. Ioffe and Y. Velenik, \emph{Fluctuation theory of connectivities for subcritical random cluster models}, Ann. Probab. \textbf{36} (2008), 1287--1321, arXiv:math/0610100.
+\bibitem{dAlimonteGassmann} L. d'Alimonte and L. Gassmann, \emph{Analyticity of the correlation length in subcritical FK-percolation and Potts models}, arXiv:2610.23843v1 (2026).
+\bibitem{DingSongSun} J. Ding, J. Song and R. Sun, \emph{A new correlation inequality for Ising models with external fields}, Probab. Theory Related Fields \textbf{186} (2023), 477--492.
+\bibitem{DobrushinShlosman87} R.~L. Dobrushin and S.~B. Shlosman, \emph{Completely analytical interactions: constructive description}, J. Stat. Phys. \textbf{46} (1987), 983--1014.
+\bibitem{FKG} C.~M. Fortuin, P.~W. Kasteleyn and J. Ginibre, \emph{Correlation inequalities on some partially ordered sets}, Comm. Math. Phys. \textbf{22} (1971), 89--103.
+\bibitem{Griffiths} R.~B. Griffiths, \emph{Correlations in Ising ferromagnets. I}, J. Math. Phys. \textbf{8} (1967), 478--483.
+\bibitem{GHS} R.~B. Griffiths, C.~A. Hurst and S. Sherman, \emph{Concavity of magnetization of an Ising ferromagnet in a positive external field}, J. Math. Phys. \textbf{11} (1970), 790--795.
+\bibitem{LebowitzMartinLof} J.~L. Lebowitz and A. Martin-L\"of, \emph{On the uniqueness of the equilibrium state for Ising spin systems}, Comm. Math. Phys. \textbf{25} (1972), 276--282.
+\bibitem{LebowitzPenrose} J.~L. Lebowitz and O. Penrose, \emph{Analytic and clustering properties of thermodynamic functions and distribution functions for classical lattice and continuum systems}, Comm. Math. Phys. \textbf{11} (1968), 99--124.
+\bibitem{LeeYang} T.~D. Lee and C.~N. Yang, \emph{Statistical theory of equations of state and phase transitions. II. Lattice gas and Ising model}, Phys. Rev. \textbf{87} (1952), 410--419.
+\bibitem{OttField} S. Ott, \emph{Sharp asymptotics for the truncated two-point function of the Ising model with a positive field}, Comm. Math. Phys. \textbf{374} (2020), 1361--1387, arXiv:1810.06869v2.
+\bibitem{OV18} S. Ott and Y. Velenik, \emph{Potts models with a defect line}, Comm. Math. Phys. \textbf{362} (2018), 55--106, arXiv:1706.09130v4.
+\bibitem{OVSurvey} S. Ott and Y. Velenik, \emph{Asymptotics of correlations in the Ising model: a brief survey}, Panoramas et Synth\`eses \textbf{59} (2023), 157--184, arXiv:1905.06207v5.
+\bibitem{PenroseLebowitz} O. Penrose and J.~L. Lebowitz, \emph{On the exponential decay of correlation functions}, Comm. Math. Phys. \textbf{39} (1974), 165--184.
+\bibitem{Siciak69} J. Siciak, \emph{Separately analytic functions and envelopes of holomorphy of some lower dimensional subsets of $\C^n$}, Ann. Polon. Math. \textbf{22} (1969), 147--171.
+\bibitem{Wu66} T.~T. Wu, \emph{Theory of Toeplitz determinants and the spin correlations of the two-dimensional Ising model. I}, Phys. Rev. \textbf{149} (1966), 380--401.
+\bibitem{WMTB} T.~T. Wu, B.~M. McCoy, C.~A. Tracy and E. Barouch, \emph{Spin-spin correlation functions for the two-dimensional Ising model: exact theory in the scaling region}, Phys. Rev. B \textbf{13} (1976), 316--374.
+\bibitem{Zahariuta76} V.~P. Zahariuta, \emph{Separately analytic functions, generalizations of Hartogs' theorem, and envelopes of holomorphy}, Math. USSR-Sb. \textbf{30} (1976), 51--67.
+\end{thebibliography}
+\end{document}
