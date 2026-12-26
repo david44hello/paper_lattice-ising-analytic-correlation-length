@@ -1,0 +1,204 @@
+version: v0.4
+project:
+  name: >-
+    Joint Real Analyticity and Field Monotonicity of the Lattice Ising Inverse Correlation Length from Cited Ising Literature (2 compared theorems)
+  description: >-
+    Two compared headline theorems in RegistryChallenge.lean formalizing Theorem 1.1 and
+    Corollary 4.2(i) of the paper for the nearest-neighbor ferromagnetic Ising model on Z^d
+    (d >= 2), given results cited from the nonzero-field Ising literature, and one upper bound
+    derived from Ott's Theorem 2.2, passed as an explicit parameter ext : ExternalIsingInputs d
+    (zero custom Lean axioms).
+    Hypotheses: ext : ExternalIsingInputs d packages convergence of free-boundary box covariances
+    for beta > 0, h != 0 (following Lebowitz-Martin-Lof 1972 uniqueness) and Ott (2020, Comm.
+    Math. Phys. 374, arXiv:1810.06869v2) Theorems 1.2, 1.3, Lemmas 3.1-3.2, and the fixed-u_0
+    upper bound ott_thm22_renewal_at_u0 derived from Ott Theorem 2.2 / Sections 6.2-6.3;
+    background FKG, Griffiths II, GHS, random-current switching, and real-analytic implicit
+    function theorems are proved in IsingAnalyticMass/External/ (adapted under Apache-2.0 from
+    Google DeepMind PaperLib) rather than assumed. Theorem 1.1 (theorem_1_1) proves that for every
+    d >= 2, u_0 = (beta_0, h_0) with beta_0 > 0 and h_0 != 0, and s_0 in S^{d-1}, the directional
+    inverse correlation length (beta, h, s) |-> tau_{beta, h}(s) is jointly real analytic at
+    (u_0, s_0) in ambient (R x R) x R^d (hence on {(beta, h) : beta > 0, h != 0} x S^{d-1}).
+    Corollary 4.2(i) (corollary_4_2_i) proves that for every d >= 2, beta > 0, and s in S^{d-1},
+    h |-> tau_{beta, h}(s) is strictly increasing on (0, infinity) and strictly decreasing on
+    (-infinity, 0). The full IsingAnalyticMass library additionally proves the 10 remaining
+    numbered statements of version 1 (Lemmas 2.1-2.2 and Lemma 4.1 without external hypothesis
+    structures; Proposition 2.3, Lemmas 3.1-3.3, and Propositions 3.4-3.5 given
+    ExternalIsingInputs d, with the weaker non-compared parts noted in fidelity.divergences; and
+    Corollary 4.2(ii) on (0, zf.beta_c) given ZeroFieldExternalInputs d citing
+    d'Alimonte-Gassmann 2026 Corollary 1.4), all omitted from the RegistryChallenge.lean
+    Comparator comparison.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, math.PR, math.CV]
+  msc2020: [82B20, 82B26, 60K35, 32D15]
+sources:
+- title: "Any Nonzero Magnetic Field Makes the Lattice Ising Inverse Correlation Length Jointly Real Analytic Across All Temperatures"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25631544
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25631544
+  relationship: formalizes
+  note: >-
+    Preprint, December 25, 2026 (version 1: doi:10.5281/zenodo.25631545; MathPreprints TWLTR.KLZBN).
+    Versions of all 12 numbered statements of version 1 (counting Corollary 4.2 separately by part)
+    are proved in IsingAnalyticMass/Paper/Statements.lean, with the non-compared scope differences
+    listed under fidelity.divergences; the two headline results Theorem 1.1 and Corollary 4.2(i)
+    are compared in RegistryChallenge.lean / comparator.json.
+- title: "On the uniqueness of the equilibrium state for Ising spin systems"
+  authors: [J. L. Lebowitz, A. Martin-Lof]
+  id: 10.1007/BF01877686
+  type: paper
+  relationship: background
+  note: >-
+    Comm. Math. Phys. 25 (1972), 276-282, Theorem 1 (invoked in Proposition 2.3 Step 2 of the
+    paper). Background reference for ExternalIsingInputs.lml_tendsto_G, which assumes convergence
+    of free-boundary finite-volume covariances on boxes [-n, n]^d for beta > 0, h != 0 (following
+    from Lebowitz-Martin-Lof uniqueness; Lean does not state uniqueness itself).
+- title: "Sharp asymptotics for the truncated two-point function of the Ising model with a positive field"
+  authors: [S. Ott]
+  id: "arXiv:1810.06869v2"
+  type: paper
+  relationship: background
+  note: >-
+    Comm. Math. Phys. 374 (2020), 1361-1387. Cited in ExternalIsingInputs (Theorem 1.2,
+    Theorem 1.3, Lemmas 3.1-3.2, and the fixed-u_0 upper bound derived from Theorem 2.2 /
+    Sections 6.2-6.3).
+- title: "Potts models with a defect line"
+  authors: [S. Ott, Y. Velenik]
+  id: "arXiv:1706.09130v4"
+  type: paper
+  relationship: adapts
+  note: >-
+    Comm. Math. Phys. 362 (2018), 55-106. Source for the memory-percolation construction adapted
+    uniformly in parameters in Proposition 3.4.
+- title: "Asymptotics of correlations in the Ising model: a brief survey"
+  authors: [S. Ott, Y. Velenik]
+  id: "arXiv:1905.06207v5"
+  type: paper
+  relationship: background
+  note: >-
+    Panoramas et Syntheses 59 (2023), 157-184. Background source of Open Problem 1, whose
+    nonzero-field part is solved across all temperatures by Theorem 1.1.
+- title: "Analyticity of the correlation length in subcritical FK-percolation and Potts models"
+  authors: [L. d'Alimonte, L. Gassmann]
+  id: "arXiv:2610.23843v1"
+  type: paper
+  relationship: background
+  note: >-
+    Cited in ZeroFieldExternalInputs.dAG_cor14_analytic (Corollary 1.4, q = 2, beta_Potts = 2 beta)
+    for the non-compared library theorem Corollary 4.2(ii).
+- title: "Google DeepMind Formal Papers / PaperLib"
+  authors: [The PaperLib contributors]
+  id: "https://github.com/google-deepmind/formal-papers"
+  type: repository
+  location: https://github.com/google-deepmind/formal-papers
+  relationship: background
+  note: >-
+    Apache-2.0 Lean 4 source from which the six background files in IsingAnalyticMass/External/
+    (FKG, IsingModel, Griffiths II, GHS, RandomCurrent, AnalyticImplicit) were adapted.
+related_formalizations: []
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Joint Real Analyticity and Field Monotonicity of the Lattice Ising Inverse Correlation Length from Cited Ising Literature (2 compared theorems)
+  abstract: >-
+    Machine-checked Lean 4 proofs of the two headline theorems of version 1 of the paper compared
+    in RegistryChallenge.lean / comparator.json: Theorem 1.1 (joint real analyticity of the
+    directional inverse correlation length (beta, h, s) |-> tau_{beta, h}(s) on
+    {(beta, h) : beta > 0, h != 0} x S^{d-1} for all d >= 2 across all temperatures) and
+    Corollary 4.2(i) (strict monotonicity of h |-> tau_{beta, h}(s) on (0, infinity) and
+    (-infinity, 0)). Both compared theorems take nonzero-field Ising inputs (results cited from
+    Lebowitz-Martin-Lof 1972 and Ott 2020 Theorems 1.2, 1.3, Lemmas 3.1-3.2, plus one upper
+    bound derived from Ott Theorem 2.2) as explicit theorem parameters in ExternalIsingInputs d
+    with zero custom Lean axioms, while FKG, Griffiths II, GHS, random-current switching, and
+    the real-analytic implicit function theorem are proved in IsingAnalyticMass/External/.
+    Versions of the 10 remaining numbered statements of version 1 (Lemmas 2.1-2.2, Proposition
+    2.3, Lemmas 3.1-3.3, Propositions 3.4-3.5, Lemma 4.1, and Corollary 4.2(ii)) are also proved
+    in the IsingAnalyticMass library (Lemmas 2.1, 3.1, and 3.2 are weaker than printed, and
+    Corollary 4.2(ii) is on (0, zf.beta_c); see fidelity.divergences) and omitted from the
+    Comparator comparison.
+status:
+  scope: >-
+    Two headline theorems (Theorem 1.1 and Corollary 4.2(i)) are compared in
+    RegistryChallenge.lean / comparator.json given ext : ExternalIsingInputs d (box-covariance
+    convergence following Lebowitz-Martin-Lof 1972 and Ott 2020) with zero custom axioms. The 10
+    remaining numbered statements of version 1 (Lemmas 2.1-2.2 and Lemma 4.1 unconditionally;
+    Proposition 2.3, Lemmas 3.1-3.3, and Propositions 3.4-3.5 given ExternalIsingInputs d, with
+    weaker non-compared parts noted in fidelity.divergences; Corollary 4.2(ii) on (0, zf.beta_c)
+    given ZeroFieldExternalInputs d citing d'Alimonte-Gassmann 2026 Corollary 1.4) are proved in
+    IsingAnalyticMass/Paper/Statements.lean and omitted from Comparator comparison. Not formalized:
+    expository Remark 3.6 and Section 1.4 ("What remains open").
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    Theorem 1.1 proves ambient AnalyticAt R (fun p => tau d p.1 p.2) (u_0, s_0) on (R x R) x R^d
+    at every u_0 in nonzeroFieldDomain and s_0 in unitSphere d, which immediately restricts to
+    joint real analyticity on {(beta, h) : beta > 0, h != 0} x S^{d-1}. Lean defines G_inf as the
+    limit of free-boundary box covariances on [-n, n]^d rather than via an infinite-volume Gibbs
+    measure object, and lml_tendsto_G assumes only convergence of those box covariances (which
+    follows from Lebowitz-Martin-Lof 1972 uniqueness, without stating uniqueness in Lean). Three
+    short bridging steps from the paper are absorbed into ExternalIsingInputs d: (1)
+    ott_thm22_renewal_at_u0 states an upper bound derived from Ott (2020) Theorem 2.2 / Sections
+    6.2-6.3 at a fixed parameter u_0 and xi_0 (for x != 0 dual to a point of V_0, u_0.2^2 times
+    the tilted weight e^{xi_0 . x} sum_{N_{Y_0} < k} w_{u_0}(C; x) of clusters with fewer than k
+    Y_0-decomposition points is at most e^{-c_0 |x|} plus the M < k renewal sum for exponentially
+    decaying nonnegative measures rhoL0, rhoR0, p0, without asserting that p0 is a probability
+    measure); (2) ott_lem32_finite uses l1NormZ (i - j) for symmetric nonnegative nearest-neighbor
+    couplings (IsNNCoupling V J) and constant field h > 0 rather than graph distance d_G; and (3)
+    ott_thm12_tau_exists assumes the limit directly along floorVec n x. Four parts of three
+    non-compared library statements are weaker than printed: lemma_2_1 fixes dimension k before
+    choosing delta (whereas the printed statement chooses delta from epsilon alone); lemma_3_1(i) omits the
+    intermediate sum in eq. (3.2); lemma_3_1(ii)-(iii) are stated for induced nearest-neighbor
+    subgraphs on V subseteq Z^d rather than arbitrary finite edge subgraphs G = (V_G, E_G)
+    (covering every application in the paper); and lemma_3_2(i) states pointwise convergence of
+    q_graph (box d n) u S for each u in Q rather than uniform convergence on Q. In the non-compared
+    library statement corollary_4_2_ii, zf.beta_c is any positive real satisfying
+    ZeroFieldExternalInputs d (whose convergence, limit, and seminorm fields are additional
+    zero-field hypotheses without separate per-field citations; Lean does not identify zf.beta_c
+    with the critical temperature, and zero_field_tau_norm omits tau = 0 iff x = 0). Background FKG, Griffiths II, GHS,
+    random-current switching, and real-analytic implicit function theorems are proved in
+    IsingAnalyticMass/External/ (adapted from Google DeepMind PaperLib) rather than assumed.
+    Expository Remark 3.6 and Section 1.4 are not formalized.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: IsingAnalyticMass.Paper
+  statements:
+  - source: "Theorem 1.1 (Joint real analyticity in a magnetic field): for every d >= 2, given ext : ExternalIsingInputs d (box-covariance convergence following Lebowitz-Martin-Lof 1972 and Ott 2020 Theorems 1.2, 1.3, Lemmas 3.1-3.2, and the fixed-u_0 upper bound derived from Theorem 2.2), for every u_0 in nonzeroFieldDomain (beta_0 > 0, h_0 != 0) and s_0 in unitSphere d, the map (beta, h, s) |-> tau_{beta, h}(s) is jointly real analytic (AnalyticAt R on (R x R) x R^d) at (u_0, s_0)."
+    lean: IsingAnalyticMass.Paper.theorem_1_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Corollary 4.2(i) (Strict monotonicity of tau_{beta, h}(s) in the magnetic field h): for every d >= 2, given ext : ExternalIsingInputs d (same inputs as Theorem 1.1), for every beta > 0 and s in unitSphere d, the function h |-> tau_{beta, h}(s) is strictly increasing on (0, infinity) and strictly decreasing on (-infinity, 0)."
+    lean: IsingAnalyticMass.Paper.corollary_4_2_i
+    module: RegistryChallenge
+    status: proved
