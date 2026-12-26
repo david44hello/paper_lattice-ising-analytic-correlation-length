@@ -1,0 +1,13 @@
+Copyright (C) Dave Goel 2026--now.
+
+This repository includes Lean 4 files adapted from Google DeepMind Formal Papers / PaperLib
+(https://github.com/google-deepmind/formal-papers), licensed under the Apache License, Version 2.0:
+- lean/IsingAnalyticMass/External/AnalyticImplicit.lean
+- lean/IsingAnalyticMass/External/GriffithsHurstSherman.lean
+- lean/IsingAnalyticMass/External/IsingCorrelation.lean
+- lean/IsingAnalyticMass/External/IsingModel.lean
+- lean/IsingAnalyticMass/External/LatticeCorrelation.lean
+- lean/IsingAnalyticMass/External/RandomCurrent.lean
+(with the core ProbabilityTheory Ising definitions from IsingModel.lean and LatticeCorrelation.lean
+placed in lean/IsingAnalyticMass/Defs/Core.lean for standalone Comparator comparison, module imports
+updated for IsingAnalyticMass and Lean v4.37.1 compatibility, and unused example sections trimmed).
